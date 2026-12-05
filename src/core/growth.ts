@@ -11,7 +11,9 @@ import type {
 import { add, clamp, cross, dist, dot, len, mul, normalize, perpendicular, rotateAxis, randomUnit, sub } from './math';
 import { fnv1a32, sexFromSeed, stream } from './rng';
 import { growPendulous, pendulousRadii } from './pendulous';
-import { crownRadii, growLayeredCrown } from './layered-crown';
+import { axillaryFlowers } from './axillary-flowers';
+import { terminalFlowers } from './terminal-flowers';
+import { crownRadii, growLayeredCrown, spreadWhorlTaper } from './layered-crown';
 
 
 const ENGINE_VERSION = '0.1.0';
@@ -32,9 +34,10 @@ interface Bud {
 }
 
 interface BuildState {
+  canopyLight?: TreeStats['canopyLight'];
   species: SpeciesPack;
   seed: number;
-  sex: 'male' | 'female' | 'monoecious' | 'hermaphroditic';
+  sex: TreeModel['sex'];
   segments: Segment[];
   leaves: LeafAssembly[];
   organs: ReproductiveOrgan[];
@@ -49,12 +52,10 @@ export function generate(species: SpeciesPack, seed: number, ageInput: number): 
   const warnings: string[] = [];
   if (age !== ageInput) warnings.push(`age clamped to ${age}`);
 
-  const sex: BuildState['sex'] =
-    species.reproductive.breedingSystem === 'dioecious'
-      ? sexFromSeed(seed)
-      : species.reproductive.breedingSystem === 'hermaphroditic'
-        ? 'hermaphroditic'
-        : 'monoecious';
+  const system = species.reproductive.breedingSystem;
+  const sex: TreeModel['sex'] = system === 'dioecious' ? sexFromSeed(seed)
+    : system === 'androdioecious' ? (sexFromSeed(seed) === 'male' ? 'male' : 'hermaphroditic')
+    : system;
 
   const state: BuildState = {
     species,
@@ -81,17 +82,26 @@ export function generate(species: SpeciesPack, seed: number, ageInput: number): 
       for (const seg of state.segments) { seg.radiusStart *= target / dbh; seg.radiusEnd *= target / dbh; }
     }
   } else if (species.architecture.crownHabit) {
+    const axillary = species.reproductive.axilFruitSet !== undefined;
     const crown = growLayeredCrown(species, species.architecture.crownHabit, seed, age,
       y => heightTarget(species,y), y => crownBaseRatioAtAge(species,y),
       (light,rng) => makeLeafParams(species,light,rng),
-      seg => maybeAttachOrgan(state,seg,seg.birthYear,seg.lightAtBirth,stream(seed,seg.path,seg.birthYear,'organ')));
+      seg => { if (!axillary) maybeAttachOrgan(state,seg,seg.birthYear,seg.lightAtBirth,stream(seed,seg.path,seg.birthYear,'organ')); });
+    state.canopyLight = crown.canopyLight;
     state.segments = crown.segments;
     state.leaves = crown.leaves;
     const target = dbhTarget(species,age);
     crownRadii(state.segments,heightTarget(species,age),target,species.morphology.seedlingRadiusM ?? 0.005);
+    if (species.architecture.crownHabit === 'tiered-sprays' || species.architecture.crownHabit === 'tiered-rosettes') {
+      spreadWhorlTaper(state.segments, species.architecture.branchTierGapM ?? 1);
+    }
     const dbh = dbhOf(state);
     if (dbh > 0 && target > 0) for (const seg of state.segments) {
       seg.radiusStart *= target/dbh; seg.radiusEnd *= target/dbh;
+    }
+    if (axillary) state.organs = axillaryFlowers(species, seed, age, sex, state.segments, state.leaves, MAX_ORGANS);
+    else if (species.reproductive.peakBloom && species.reproductive.placement === 'branch-tip') {
+      state.organs = terminalFlowers(species, seed, age, state.segments, state.organs);
     }
   } else {
     growAnnualBuds(state, age);
@@ -222,6 +232,7 @@ function growAnnualBuds(state: BuildState, age: number): void {
 function finishModel(state: BuildState, age: number, started: number): TreeModel {
   const { species, seed, sex, warnings } = state;
   const stats = computeStats(state, started);
+  if (state.canopyLight) stats.canopyLight = state.canopyLight;
   const bounds = computeBounds(state);
   const hash = canonicalHash(state, age);
 
@@ -474,9 +485,11 @@ function maybeAttachOrgan(
   if (rng.nextFloat() > spec.reproductive.cropDensity * 0.18 * light) return;
 
   const isMale = state.sex === 'male';
-  const kind: 'flower' | 'fruit' = isMale ? 'flower' : 'fruit';
-  const geometryId = isMale ? spec.reproductive.geometry.flower : spec.reproductive.geometry.fruit;
-  const range = isMale ? spec.reproductive.flowerSizeM : spec.reproductive.fruitSizeM;
+  const separateSexesOnShoots = spec.reproductive.independentConeSites || spec.reproductive.breedingSystem === 'andromonoecious';
+  const pollenOnly = isMale || (separateSexesOnShoots && rng.nextFloat() < 0.5);
+  const kind: 'flower' | 'fruit' = pollenOnly ? 'flower' : 'fruit';
+  const geometryId = spec.reproductive.geometry[kind];
+  const range = kind === 'flower' ? spec.reproductive.flowerSizeM : spec.reproductive.fruitSizeM;
   const sizeM = range.min + (range.max - range.min) * rng.nextFloat();
   const normal = normalize(add(normalize(sub(seg.end, seg.start)), [0, 0.5, 0]));
   const count = spec.reproductive.fruitType === 'berry' || spec.reproductive.fruitType === 'cone' ? 1 + Math.floor(rng.nextFloat() * 3) : 1;

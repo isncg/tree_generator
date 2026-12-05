@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cedrus-deodara",
+  "version": "0.1.0",
+  "scientificName": "Cedrus deodara (Roxb.) G. Don",
+  "commonNames": { "zh": "雪松", "en": "Deodar Cedar" },
+  "family": "Pinaceae",
+  "habit": "tree",
+  "maxAgeYears": 180,
+  "morphology": {
+    "maxHeightM": 60,
+    "maxDbhM": 3,
+    "crownShapeByAge": [
+      { "ageYears": 5, "widthToHeight": 0.62, "shape": "conical" },
+      { "ageYears": 20, "widthToHeight": 0.72, "shape": "conical" },
+      { "ageYears": 60, "widthToHeight": 0.84, "shape": "conical" },
+      { "ageYears": 150, "widthToHeight": 0.92, "shape": "conical" }
+    ],
+    "buttress": 0,
+    "selfPruning": 0.14,
+    "seedlingRadiusM": 0.004
+  },
+  "architecture": {
+    "crownHabit": "tiered-rosettes",
+    "trunk": "monopodial",
+    "branchPattern": "whorled",
+    "maxOrder": 4,
+    "scaffoldAngleDeg": { "mean": 83, "sd": 5 },
+    "branchAngleByOrderDeg": [83, 50, 45, 68],
+    "apicalDominance": 0.86,
+    "weeping": 0.54,
+    "directionNoise": 0.20,
+    "firstBranchHeightM": 0.22,
+    "branchTierGapM": 1.58,
+    "crownBaseRatioByAge": [
+      { "ageYears": 5, "ratio": 0.025 },
+      { "ageYears": 20, "ratio": 0.045 },
+      { "ageYears": 80, "ratio": 0.095 },
+      { "ageYears": 180, "ratio": 0.14 }
+    ],
+    "branchAngleByCrownThirdDeg": { "lower": 86, "middle": 82, "upper": 73 }
+  },
+  "shoots": {
+    "internodeByOrderM": [0.22, 0.16, 0.085, 0.035],
+    "dimorphic": true,
+    "shortShootInternodeM": 0.002,
+    "leafAssembly": "fascicle",
+    "assemblyLeafCount": { "min": 15, "max": 20 }
+  },
+  "leaves": {
+    "type": "needle",
+    "arrangement": "fascicled",
+    "phyllotaxisDeg": 137.5,
+    "bladeLengthM": { "min": 0.025, "max": 0.050 },
+    "bladeWidthM": { "min": 0.001, "max": 0.0015 },
+    "petioleM": { "min": 0.0001, "max": 0.0002 },
+    "densityPerMeter": 72,
+    "colorSpring": "#81A581",
+    "colorSummer": "#527B65",
+    "colorAutumn": null,
+    "shape": "needle-rosette"
+  },
+  "bark": { "color": "#59554F", "roughness": 0.83, "fissure": "mixed", "exfoliation": 0.12 },
+  "phenology": { "leafOutMonth": 4, "leafFallMonth": null, "evergreen": true },
+  "reproductive": {
+    "breedingSystem": "monoecious",
+    "independentConeSites": true,
+    "maturityAgeYears": 20,
+    "flowerType": "cone",
+    "fruitType": "cone",
+    "flowerColor": "#CAAB58",
+    "fruitColorImmature": "#8C9F8B",
+    "fruitColor": "#916246",
+    "flowerSizeM": { "min": 0.050, "max": 0.075 },
+    "fruitSizeM": { "min": 0.07, "max": 0.12 },
+    "floweringMonths": [10, 11],
+    "fruitingMonths": [10],
+    "cropDensity": 0.48,
+    "placement": "short-shoot",
+    "geometry": { "flower": "cedar-pollen-cone", "fruit": "cedar-seed-cone" }
+  },
+  "allometry": { "heightDbhExponent": 0.82, "crownWidthRatio": 0.92, "leafAreaIndex": 4.2, "pipeAlpha": 0.35, "pipeSafety": 1.1, "taper": 0.19 },
+  "growth": { "hMaxM": 23, "kH": 0.038, "pH": 1.13, "dMaxM": 1.08, "kD": 0.016, "pD": 1.12, "t0Years": 2, "wMaxM": 21, "kW": 0.031, "pW": 1.15 },
+  "calibration": {
+    "sourceIds": ["flora-of-china-cedrus", "osu-deodar-cedar", "ncsu-deodar-cedar", "iplant-deodar-phenology"],
+    "notes": "参照园林孤植雪松，区别于林内高干木和矮化栽培品种。主枝平展，小枝梢下垂；长枝散生针叶，短枝簇生 15–20 枚。球果于翌秋成熟。树龄曲线、层距和结实密度为展示参数，未作实测标定。",
+    "calibratedAt": "2026-12-05",
+    "calibrated": false
+  }
+}

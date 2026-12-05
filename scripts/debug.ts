@@ -7,9 +7,9 @@ const ages = [10, 50, 100];
 for (const id of SPECIES_IDS) {
   const spec = SPECIES_PACKS[id];
   console.log(`\n=== ${spec.commonNames.zh} (${id}) ===`);
-  for (const age of ages) {
+  for (const age of new Set(ages.map(a => Math.min(a, spec.maxAgeYears)))) {
     const t0 = performance.now();
-    const tree = generate(spec, seed, Math.min(age, spec.maxAgeYears));
+    const tree = generate(spec, seed, age);
     const ms = performance.now() - t0;
     const s = tree.stats;
     console.log(

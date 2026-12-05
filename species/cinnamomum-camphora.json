@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "id": "cinnamomum-camphora",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "scientificName": "Cinnamomum camphora (L.) J. Presl",
   "commonNames": {
     "zh": "樟",
@@ -36,6 +36,13 @@
   },
   "architecture": {
     "crownHabit": "spreading-dome",
+    "canopyLight": {
+      "cellSizeM": 1.65,
+      "extinction": 4.2,
+      "budSuppression": 0.72,
+      "shadeThreshold": 0.37,
+      "shadeYears": 6
+    },
     "firstBranchHeightM": 2.1,
     "branchTierGapM": 1.75,
     "trunk": "monopodial",

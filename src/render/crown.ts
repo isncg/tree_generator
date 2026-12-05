@@ -2,6 +2,10 @@ import type { BufferGeometry } from 'three';
 import type { CrownHabit, LeafAssembly, LeafParams, SpeciesPack, TreeModel, Vec3 } from '../core/types';
 import { add, clamp, cross, dot, lerp, mul, normalize, perpendicular, rotateAxis, sub } from '../core/math';
 import { Batch, drawWood, key, linear, mix, noise, smooth } from './crown-wood';
+import { cedarFoliage } from './cedar-foliage';
+import { drawGardenBlade, gardenBladeCost } from './garden-leaves';
+import { gardenOrganCost } from './garden-organs';
+import { CROWN_FACE_TARGET } from './peak-bloom';
 
 const UP: Vec3 = [0, 1, 0];
 const TAU = 2 * Math.PI;
@@ -20,6 +24,7 @@ function frame(dir: Vec3, reference: Vec3, bank: number) {
 const canopyTones: Record<CrownHabit, [Vec3, Vec3]> = {
   'ascending-spurs': [[0.53, 0.61, 0.64], [1.37, 1.32, 1.08]],
   'tiered-sprays':   [[0.51, 0.65, 0.67], [1.41, 1.48, 1.20]],
+  'tiered-rosettes': [[0.43, 0.55, 0.59], [1.39, 1.45, 1.34]],
   'spreading-dome':  [[0.43, 0.52, 0.57], [1.62, 1.56, 1.31]],
   'light-framework': [[0.75, 0.85, 0.84], [1.71, 1.66, 1.29]],
 };
@@ -44,7 +49,8 @@ function petiole(out: Batch, anchor: Vec3, base: Vec3, side: Vec3, up: Vec3,
 // Three silhouettes, not three colours of the same diamond. A sparse/distant
 // blade keeps its attachment, cleft or shoulders and midrib; only rim facets go.
 function broadBlade(out: Batch, habit: CrownHabit, anchor: Vec3, dir: Vec3, stalk: Vec3,
-  leaf: LeafParams, scale: number, adult: number, color: Vec3, seed: number, detail: number): void {
+  leaf: LeafParams, scale: number, adult: number, color: Vec3, seed: number, detail: number, compact = false): void {
+  if (drawGardenBlade(out, anchor, dir, stalk, leaf, scale, color, seed, compact)) return;
   const fan = habit === 'ascending-spurs', birch = habit === 'light-framework';
   const length = leaf.lengthM * scale;
   // The pack samples width and length separately. Keep leaves within their
@@ -228,7 +234,8 @@ function sprayBlade(out: Batch, anchor: Vec3, parent: Vec3, leaf: Spray, branchS
  * supporting axis, then segment, then leaf. Keep an entire sampled fascicle, never
  * half its fans. Scores use local paths/positions rather than global array order. */
 function representatives(model: TreeModel, w: ReturnType<typeof drawWood>, groups: Map<number, number[]>,
-  maxUnits: number): Uint8Array {
+  maxUnits: number, opposite = false): Uint8Array {
+  const partner = new Map<number, number>();
   const byAxis = new Map<number, number[]>(), pq: { i: number; rank: number }[] = [];
   for (const id of groups.keys()) {
     let axis = byAxis.get(w.chain[id]);
@@ -239,7 +246,14 @@ function representatives(model: TreeModel, w: ReturnType<typeof drawWood>, group
   for (const [chain, axis] of byAxis) {
     axis.sort((a, b) => key(w.seed[a], 63) - key(w.seed[b], 63));
     for (let j = 0; j < axis.length; j++) {
-      const group = groups.get(axis[j])!.slice().sort((a, b) => score(a) - score(b));
+      const members = groups.get(axis[j])!;
+      // A pair is emitted consecutively at exactly the same node by oppositeLeaves.
+      // Sample the node once; never clip away just one side to meet the budget.
+      const group = (opposite ? members.filter((first, k) => {
+        if (k % 2) return false;
+        partner.set(first, members[k + 1]);
+        return true;
+      }) : members.slice()).sort((a, b) => score(a) - score(b));
       for (let k = 0; k < group.length; k++) {
         const rank = k === 0 ? j === 0 ? noise(chain, 78) : 1 + (j - 1 + noise(w.seed[axis[j]], 78)) / (axis.length - 1)
           : 2 + (k - 1 + noise(score(group[k]), 78)) / (group.length - 1);
@@ -250,9 +264,10 @@ function representatives(model: TreeModel, w: ReturnType<typeof drawWood>, group
   pq.sort((a, b) => a.rank - b.rank);
   const keep = new Uint8Array(model.leaves.length);
   for (const { i } of pq) {
-    const l = model.leaves[i], units = l.kind === 'fascicle' ? l.count : 1;
+    const l = model.leaves[i], units = opposite ? 2 : l.kind === 'fascicle' ? l.count : 1;
     if (units > maxUnits) continue;
     keep[i] = 1; maxUnits -= units;
+    if (opposite) keep[partner.get(i)!] = 1;
     if (maxUnits < 1) break;
   }
   return keep;
@@ -260,10 +275,18 @@ function representatives(model: TreeModel, w: ReturnType<typeof drawWood>, group
 
 /** Batch only modelled, living supports and their attached foliage; organs are merged by the caller. */
 export function crownMeshes(model: TreeModel, spec: SpeciesPack, habit: CrownHabit,
-  leafColor: string, showLeaves: boolean): { wood: BufferGeometry; blades?: BufferGeometry; leafFaces: number } {
+  leafColor: string, showLeaves: boolean, reserveActiveOrgans?: (woodTriangles: number) => number): { wood: BufferGeometry; blades?: BufferGeometry; leafFaces: number } {
   const wood = new Batch(), w = drawWood(wood, model, spec, habit);
+  const activeReserve = reserveActiveOrgans?.(wood.triangles);
   if (!showLeaves || !model.leaves.length) return { wood: wood.geometry(), leafFaces: 0 };
-  const blades = new Batch(), base = linear(leafColor), rachisColor = linear('#936541');
+  const base = linear(leafColor);
+  const {flower, fruit} = spec.reproductive.geometry;
+  const reservePerSite = Math.max(gardenOrganCost(flower) ?? 20, gardenOrganCost(fruit) ?? 20);
+  const budget = Math.max(0, CROWN_FACE_TARGET - wood.triangles - (activeReserve ?? model.organs.length * reservePerSite));
+  if (habit === 'tiered-rosettes') {
+    return { wood:wood.geometry(), ...cedarFoliage(model,w,budget,(light,seed)=>leafTint(base,habit,light,seed)) };
+  }
+  const blades = new Batch(), rachisColor = linear('#936541');
   const h = Math.max(0.01, model.stats.heightM), radius = Math.max(0.01, model.stats.crownWidthM * 0.5);
   const adult = smooth(1.1, habit === 'tiered-sprays' ? 21 : 16, h);
   const scale = lerp(1, habit === 'ascending-spurs' ? 4.60 : habit === 'light-framework' ? 3.80 : 5.15, adult);
@@ -291,10 +314,13 @@ export function crownMeshes(model: TreeModel, spec: SpeciesPack, habit: CrownHab
   // Most trees keep every assembly. In very dense mature crowns the LOD samples
   // only actual supports, preferring coverage of different shoots over extra leaves
   // on the same one. Shape/anchors/counts never change when switching seasons.
-  const budget = Math.max(0, 59000 - wood.triangles - model.organs.length * 20);
   const minCost = habit === 'tiered-sprays' ? (adult>0.48?6:13) : habit === 'ascending-spurs' ? 5 : 3;
-  const maxUnits = Math.max(1, Math.floor(budget / minCost));
-  const keep = units > maxUnits ? representatives(model, w, byTwig, maxUnits) : undefined;
+  const compact = spec.leaves.shape === 'elliptic-leathery' && !!spec.reproductive.peakBloom &&
+    (activeReserve ?? 0) > 0.15 * (CROWN_FACE_TARGET - wood.triangles) && units * gardenBladeCost(spec.leaves.shape)! > budget;
+  const gardenCost = gardenBladeCost(spec.leaves.shape, compact);
+  const maxUnits = Math.max(1, Math.floor(budget / (gardenCost ?? minCost)));
+  const opposite = spec.leaves.arrangement === 'opposite' && spec.shoots.leafAssembly === 'single';
+  const keep = units > maxUnits ? representatives(model, w, byTwig, maxUnits, opposite) : undefined;
   const allowance = budget / Math.max(1, Math.min(units, maxUnits));
   const biologicalPairs = Math.max(3, Math.round((spec.shoots.assemblyLeafCount.min + spec.shoots.assemblyLeafCount.max) / 4));
   let leafFaces = 0;
@@ -325,7 +351,7 @@ export function crownMeshes(model: TreeModel, spec: SpeciesPack, habit: CrownHab
       const dir = dot(l.rotation, l.rotation) > 1e-10 ? normalize(l.rotation) : axial;
       const stalk = normalize(add(dir, mul(UP, 0.14)));
       broadBlade(blades, habit, anchor, dir, stalk, l.leaf, scale, adult, leafTint(base, habit, exposure, seed), seed,
-        bladeDetail(habit, allowance, seed));
+        bladeDetail(habit, allowance, seed), compact);
       leafFaces++;
     } else {
       const basis = perpendicular(axial), phase = noise(seed, 2) * TAU;

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0",
+  "id": "prunus-persica",
+  "version": "0.1.0",
+  "scientificName": "Prunus persica (L.) Batsch",
+  "commonNames": { "zh": "桃树", "en": "Peach" },
+  "family": "Rosaceae",
+  "habit": "tree",
+  "maxAgeYears": 45,
+  "morphology": {
+    "maxHeightM": 8,
+    "maxDbhM": 0.55,
+    "crownShapeByAge": [
+      { "ageYears": 2, "widthToHeight": 0.72, "shape": "ovoid" },
+      { "ageYears": 10, "widthToHeight": 1.04, "shape": "broad-ovoid" },
+      { "ageYears": 25, "widthToHeight": 1.22, "shape": "irregular" }
+    ],
+    "buttress": 0,
+    "selfPruning": 0.22,
+    "seedlingRadiusM": 0.004
+  },
+  "architecture": {
+    "crownHabit": "spreading-dome",
+    "lowForkedCrown": true,
+    "firstBranchHeightM": 0.61,
+    "branchTierGapM": 1.45,
+    "crownBaseRatioByAge": [
+      { "ageYears": 2, "ratio": 0.045 },
+      { "ageYears": 14, "ratio": 0.08 },
+      { "ageYears": 40, "ratio": 0.09 }
+    ],
+    "trunk": "sympodial",
+    "branchPattern": "alternate",
+    "maxOrder": 4,
+    "scaffoldAngleDeg": { "mean": 59, "sd": 12 },
+    "branchAngleByOrderDeg": [59, 53, 49, 55],
+    "apicalDominance": 0.38,
+    "weeping": 0.04,
+    "directionNoise": 0.26
+  },
+  "shoots": {
+    "internodeByOrderM": [0.19, 0.1, 0.056, 0.032],
+    "dimorphic": false,
+    "shortShootInternodeM": 0.004,
+    "leafAssembly": "single",
+    "assemblyLeafCount": { "min": 1, "max": 1 }
+  },
+  "leaves": {
+    "type": "broadleaf",
+    "arrangement": "alternate",
+    "phyllotaxisDeg": 137.5,
+    "bladeLengthM": { "min": 0.07, "max": 0.15 },
+    "bladeWidthM": { "min": 0.02, "max": 0.035 },
+    "petioleM": { "min": 0.01, "max": 0.02 },
+    "densityPerMeter": 16,
+    "colorSpring": "#A9BD65",
+    "colorSummer": "#567B43",
+    "colorAutumn": "#DBAD43",
+    "shape": "narrow-lanceolate"
+  },
+  "bark": { "color": "#775A50", "roughness": 0.68, "fissure": "mixed", "exfoliation": 0.15 },
+  "phenology": { "leafOutMonth": 4, "leafFallMonth": 11, "evergreen": false, "flowerBeforeLeafOut": true },
+  "reproductive": {
+    "breedingSystem": "hermaphroditic",
+    "maturityAgeYears": 3,
+    "flowerType": "solitary",
+    "fruitType": "drupe",
+    "flowerColor": "#EA91A5",
+    "fruitColorImmature": "#9EAD70",
+    "fruitColor": "#E99A65",
+    "flowerSizeM": { "min": 0.02, "max": 0.035 },
+    "fruitSizeM": { "min": 0.05, "max": 0.07 },
+    "floweringMonths": [3, 4],
+    "fruitingMonths": [8, 9],
+    "cropDensity": 0.62,
+    "peakBloom": { "density": 0.83, "maxSites": 3200 },
+    "axilFruitSet": 0.13,
+    "placement": "axillary",
+    "geometry": { "flower": "peach-blossom", "fruit": "peach-drupe" }
+  },
+  "allometry": {
+    "heightDbhExponent": 0.78, "crownWidthRatio": 1.22, "leafAreaIndex": 2.4,
+    "pipeAlpha": 0.26, "pipeSafety": 1.1, "taper": 0.23
+  },
+  "growth": {
+    "hMaxM": 5.5, "kH": 0.16, "pH": 1.04,
+    "dMaxM": 0.27, "kD": 0.079, "pD": 1.12, "t0Years": 1,
+    "wMaxM": 6.71, "kW": 0.13, "pW": 1.12
+  },
+  "calibration": {
+    "sourceIds": ["flora-of-china-amygdalus-persica", "ncsu-peach-habit", "uiuc-peach-habit"],
+    "notes": "参考北卡州立大学的疏展圆冠、伊利诺伊大学的低位斜升主枝，选普通果桃，不模拟果园开心形修剪或重瓣花桃。Flora of China 以 Amygdalus persica 收录：花单生，3–4 月先花后叶，8–9 月果熟。本包取单瓣粉花和直径 5–7 厘米的毛桃；春季快照取盛花时，并非整季无叶。3 年是生殖起始门槛，不保证当年一定开花；不模拟一年生结果枝的逐年更新。胸径上限、低叉高度、冠幅、生长曲线、始花年龄、坐果比例及色板是未经标定的控制值，不是实测值；45 年为演示上限，并非寿命预测。",
+    "calibratedAt": "2026-12-05",
+    "calibrated": false
+  }
+}

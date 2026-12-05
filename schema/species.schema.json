@@ -160,9 +160,22 @@
         "apicalDominance": { "type": "number", "minimum": 0, "maximum": 1 },
         "weeping": { "type": "number", "minimum": 0, "maximum": 1 },
         "directionNoise": { "type": "number", "minimum": 0, "maximum": 1 },
+        "lowForkedCrown": { "type": "boolean", "description": "低位合轴分叉，细枝以本种节间为尺度，不套用大型圆冠树的垂弧。" },
         "crownHabit": {
-          "enum": ["ascending-spurs", "tiered-sprays", "spreading-dome", "light-framework"],
-          "description": "上扬长短枝、分层羽状冠、开展圆冠或疏透枝网。留空的包沿用通用芽模型。"
+          "enum": ["ascending-spurs", "tiered-sprays", "spreading-dome", "light-framework", "tiered-rosettes"],
+          "description": "上扬长短枝、分层羽状冠、开展圆冠、疏透枝网或分层簇生针叶冠。留空的包沿用通用芽模型。"
+        },
+        "canopyLight": {
+          "type": "object", "additionalProperties": false,
+          "required": ["cellSizeM", "extinction", "budSuppression", "shadeThreshold", "shadeYears"],
+          "properties": {
+            "cellSizeM": { "type": "number", "minimum": 0.75, "maximum": 4 },
+            "extinction": { "type": "number", "exclusiveMinimum": 0, "maximum": 24 },
+            "budSuppression": { "type": "number", "minimum": 0, "maximum": 1 },
+            "shadeThreshold": { "type": "number", "minimum": 0, "maximum": 1 },
+            "shadeYears": { "type": "integer", "minimum": 2, "maximum": 30 }
+          },
+          "description": "开展圆冠的可选冠内争光试验。用上一年已形成的叶组估计遮挡，只影响新生细梢和持续受遮的成熟细梢。系数为工程参数。"
         },
         "pendulousCrown": {
           "type": "object", "additionalProperties": false,
@@ -323,7 +336,8 @@
             { "type": "null" }
           ]
         },
-        "evergreen": { "type": "boolean" }
+        "evergreen": { "type": "boolean" },
+        "flowerBeforeLeafOut": { "type": "boolean", "description": "春季视图选用展叶前的开花阶段（如桃），不影响其他季节或生长模型。" }
       }
     },
     "reproductive": {
@@ -346,9 +360,9 @@
         "geometry"
       ],
       "properties": {
-        "breedingSystem": { "enum": ["dioecious", "monoecious", "hermaphroditic"] },
+        "breedingSystem": { "enum": ["dioecious", "monoecious", "hermaphroditic", "androdioecious", "andromonoecious"] },
         "maturityAgeYears": { "type": "integer", "minimum": 1, "maximum": 300 },
-        "flowerType": { "enum": ["catkin", "cone", "panicle", "spike", "solitary"] },
+        "flowerType": { "enum": ["catkin", "cone", "panicle", "spike", "solitary", "corymb", "cyme"] },
         "fruitType": { "enum": ["cone", "berry", "capsule", "samara", "drupe", "seed", "nut"] },
         "flowerColor": { "$ref": "#/$defs/hexColor" },
         "fruitColorImmature": { "$ref": "#/$defs/hexColor" },
@@ -370,6 +384,15 @@
           "items": { "type": "integer", "minimum": 1, "maximum": 12 }
         },
         "cropDensity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "peakBloom": {
+          "type": "object", "additionalProperties": false, "required": ["density", "maxSites"],
+          "properties": {
+            "density": { "type": "number", "minimum": 0, "maximum": 1 },
+            "maxSites": { "type": "integer", "minimum": 400, "maximum": 4000 }
+          }
+        },
+        "axilFruitSet": { "type": "number", "minimum": 0, "maximum": 1, "description": "从实际叶腋取开花位置；其中示意性保留为果实的比例。雄株仍不结果。" },
+        "independentConeSites": { "type": "boolean", "description": "花粉球花和种子球果各有枝位，可同季显示；不把同一器官从雄球花转为种子球果。" },
         "placement": { "enum": ["short-shoot", "axillary", "terminal", "pendulous", "branch-tip"] },
         "geometry": {
           "type": "object",

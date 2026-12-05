@@ -1,32 +1,12 @@
 import type { Season, SpeciesId, SpeciesPack } from '../core/types';
-import ginkgo from '../../species/ginkgo-biloba.json';
-import metasequoia from '../../species/metasequoia-glyptostroboides.json';
-import camphor from '../../species/cinnamomum-camphora.json';
-import salix from '../../species/salix-babylonica.json';
-import betula from '../../species/betula-platyphylla.json';
+import { catalog } from './catalog';
 
-const RAW: Record<SpeciesId, unknown> = {
-  'ginkgo-biloba': ginkgo,
-  'metasequoia-glyptostroboides': metasequoia,
-  'cinnamomum-camphora': camphor,
-  'salix-babylonica': salix,
-  'betula-platyphylla': betula,
-};
-
-export const SPECIES_PACKS = RAW as Record<SpeciesId, SpeciesPack>;
-
-export const SPECIES_IDS: SpeciesId[] = [
-  'ginkgo-biloba',
-  'metasequoia-glyptostroboides',
-  'cinnamomum-camphora',
-  'salix-babylonica',
-  'betula-platyphylla',
-];
+export const SPECIES_PACKS = catalog as Record<SpeciesId, SpeciesPack>;
+export const SPECIES_IDS = Object.keys(catalog) as SpeciesId[];
 
 export function getSpecies(id: string): SpeciesPack {
-  const spec = SPECIES_PACKS[id as SpeciesId];
-  if (!spec) throw new Error(`UNKNOWN_SPECIES: ${id}`);
-  return spec;
+  if (!Object.hasOwn(SPECIES_PACKS, id)) throw new Error(`UNKNOWN_SPECIES: ${id}`);
+  return SPECIES_PACKS[id as SpeciesId];
 }
 
 export { crownRatioAtAge } from '../core/layered-crown';
@@ -43,6 +23,8 @@ export function seasonLeafColor(spec: SpeciesPack, season: Season): string {
 
 export function leavesVisible(spec: SpeciesPack, season: Season): boolean {
   if (spec.phenology.evergreen) return true;
+  // For a precocious bloomer the spring button depicts anthesis, not the later leafy flush.
+  if (season === 'spring' && spec.phenology.flowerBeforeLeafOut) return false;
   return season !== 'winter';
 }
 

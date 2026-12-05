@@ -389,6 +389,8 @@ v1 选 5 个物种，覆盖不同的构型维度，而不是选 5 个“好看�
 
 **垂柳的枝冠**：UF/IFAS 的整株照片 [8] 可见几根向外上方展开的大枝托起宽冠，细梢从枝端垂落，叶幕下缘高低不齐。模型分开生成承重枝、外伸侧枝和带狭叶的垂梢。见同株的[夏季叶幕](shots/salix-babylonica-summer.png)和[冬季枝形](shots/salix-babylonica-winter.png)。照片用于定性观察；枝长、密度和颜色未经实测标定。
 
+**垂柳的花果**：实地近照 [13] 可用来区分带明显花药的雄花序和枝上的雌花序；NC State [14] 记录了蒴果由绿转褐。工程查看器的[同枝月度近景](shots/salix-babylonica-phenology.jpg)保留这一顺序和着生点。三至五月是本物种包的演示窗口，不能由参考照片推出某一天的开花率或结果数。
+
 ### 5.6 待核实
 
 - 主轴类型（单轴/合轴）、低分叉比例。
@@ -565,6 +567,19 @@ v1 做四季花/果，每个物种包需要 `reproductive` 块。下表的月份
 
 ---
 
+## 常见园林树种扩展
+
+首轮扩展以四种树的自然株形、叶序、叶形和季节差异为目标。下列链接是植物园或大学的原始物种资料及照片入口，不转载照片。叶长、花果和月份有文献依据；分枝层距、冠幅随龄曲线、叶量、成熟年龄和样本年龄上限仍是工程初值，不是实测生长模型。
+
+| 树种 | 建模与观察重点 | 参考 |
+|---|---|---|
+| 鸡爪槭 *Acer palmatum* | 低处分枝、树冠开展；单叶对生并掌状深裂，采用夏绿、秋红的代表性色型，不代表所有栽培品种。 | [Oregon State University：株形、枝和叶](https://landscapeplants.oregonstate.edu/plants/acer-palmatum) |
+| 桂花 *Osmanthus fragrans* | 紧凑的常绿阔叶冠；对生革质叶、叶腋小花。按秋花类型表现，春季果实与当年秋花不是同一年成熟的一批。 | [Flora of China：木犀属](https://www.iplant.cn/foc/pdf/Osmanthus.pdf)；[NC State：株形与花](https://plants.ces.ncsu.edu/plants/osmanthus-fragrans/) |
+| 桃树 *Prunus persica* | 小乔木、低位开展枝，春视图取先花后叶的花期；夏视图有狭披针叶和核果。 | [NC State：树姿、花与果](https://plants.ces.ncsu.edu/plants/prunus-persica/) |
+| 雪松 *Cedrus deodara* | 单干、分层侧枝与下垂小枝；针叶成簇而非水杉的两列羽状叶组。花粉球花与上一年发育的种子球果可同季出现在不同枝位。 | [Oregon State University：株形、短枝和球果](https://landscapeplants.oregonstate.edu/plants/cedrus-deodara)；[《中国植物志》雪松](https://www.iplant.cn/info/Cedrus%20deodara?t=z) |
+
+扩展包的性系统与花期还参考了 [Zhou 等对五个桂花野生种群的观测](https://doi.org/10.48130/OPR-2022-0022) 和 [Flora of China 的桃属条目（桃以 *Amygdalus persica* 收录）](https://www.iplant.cn/foc/pdf/Amygdalus.pdf)。这里的花位采样和花后保留比例用于显示，不用作实测花量或授粉、产量的预测。
+
 ## Sources
 
 [1] http://www.efloras.org/florataxon.aspx?flora_id=2&taxon_id=200005235 — Ginkgo biloba, Flora of China
@@ -583,3 +598,7 @@ v1 做四季花/果，每个物种包需要 `reproductive` 块。下表的月份
 [11] https://ask.ifas.ufl.edu/publication/st167 — *Cinnamomum camphora: Camphor-Tree*，UF/IFAS Extension；观察成熟树宽圆的外轮廓和负重侧枝，不按单张照片推算绝对枝长。
 
 [12] https://landscapeplants.oregonstate.edu/plants/betula-platyphylla — *Betula platyphylla*，Oregon State University Landscape Plants；对照 habit / bark 图。只引用出处，不转载照片。
+
+[13] https://www.virboga.de/Salix_babylonica.htm — Jörn Germer 的垂柳实地照片；用标注性别的雄花序近照、带雌花序的枝条对照着生方式与轮廓，不从这些照片推算全株花序数量。本项目不转载原图。
+
+[14] https://plants.ces.ncsu.edu/plants/salix-babylonica/ — NC State Extension Plant Toolbox，*Salix babylonica*；对照异株花序及蒴果由绿到褐的变化。当地物候描述不直接代替本项目物种包的月份。

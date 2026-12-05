@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0",
+  "id": "acer-palmatum",
+  "version": "0.1.0",
+  "scientificName": "Acer palmatum Thunb.",
+  "commonNames": { "zh": "鸡爪槭", "en": "Japanese Maple" },
+  "family": "Sapindaceae",
+  "habit": "tree",
+  "maxAgeYears": 120,
+  "morphology": {
+    "maxHeightM": 15,
+    "maxDbhM": 0.8,
+    "crownShapeByAge": [
+      { "ageYears": 3, "widthToHeight": 0.68, "shape": "ovoid" },
+      { "ageYears": 18, "widthToHeight": 1.03, "shape": "broad-ovoid" },
+      { "ageYears": 60, "widthToHeight": 1.28, "shape": "rounded" }
+    ],
+    "buttress": 0,
+    "selfPruning": 0.16,
+    "seedlingRadiusM": 0.003
+  },
+  "architecture": {
+    "crownHabit": "light-framework",
+    "lowForkedCrown": true,
+    "firstBranchHeightM": 0.65,
+    "branchTierGapM": 0.92,
+    "crownBaseRatioByAge": [
+      { "ageYears": 3, "ratio": 0.03 },
+      { "ageYears": 25, "ratio": 0.06 },
+      { "ageYears": 80, "ratio": 0.075 }
+    ],
+    "trunk": "sympodial",
+    "branchPattern": "opposite",
+    "maxOrder": 4,
+    "scaffoldAngleDeg": { "mean": 62, "sd": 11 },
+    "branchAngleByOrderDeg": [62, 52, 54, 58],
+    "branchAngleByCrownThirdDeg": { "lower": 73, "middle": 65, "upper": 49 },
+    "apicalDominance": 0.43,
+    "weeping": 0.08,
+    "directionNoise": 0.23
+  },
+  "shoots": {
+    "internodeByOrderM": [0.15, 0.074, 0.044, 0.028],
+    "dimorphic": false,
+    "shortShootInternodeM": 0.003,
+    "leafAssembly": "single",
+    "assemblyLeafCount": { "min": 1, "max": 1 }
+  },
+  "leaves": {
+    "type": "broadleaf",
+    "arrangement": "opposite",
+    "phyllotaxisDeg": 90,
+    "bladeLengthM": { "min": 0.05, "max": 0.08 },
+    "bladeWidthM": { "min": 0.045, "max": 0.08 },
+    "petioleM": { "min": 0.02, "max": 0.06 },
+    "densityPerMeter": 18,
+    "colorSpring": "#9ABA64",
+    "colorSummer": "#497A48",
+    "colorAutumn": "#CD4E31",
+    "shape": "palmate-lobed"
+  },
+  "bark": { "color": "#827F70", "roughness": 0.34, "fissure": "none", "exfoliation": 0 },
+  "phenology": { "leafOutMonth": 4, "leafFallMonth": 11, "evergreen": false },
+  "reproductive": {
+    "breedingSystem": "andromonoecious",
+    "maturityAgeYears": 12,
+    "flowerType": "corymb",
+    "fruitType": "samara",
+    "flowerColor": "#A94C57",
+    "fruitColorImmature": "#A5AD65",
+    "fruitColor": "#BA8C62",
+    "flowerSizeM": { "min": 0.005, "max": 0.007 },
+    "fruitSizeM": { "min": 0.013, "max": 0.02 },
+    "floweringMonths": [4, 5],
+    "fruitingMonths": [9],
+    "cropDensity": 0.53,
+    "peakBloom": { "density": 0.74, "maxSites": 540 },
+    "placement": "branch-tip",
+    "geometry": { "flower": "maple-corymb", "fruit": "paired-samara" }
+  },
+  "allometry": {
+    "heightDbhExponent": 0.8, "crownWidthRatio": 1.28, "leafAreaIndex": 2.8,
+    "pipeAlpha": 0.28, "pipeSafety": 1.1, "taper": 0.2
+  },
+  "growth": {
+    "hMaxM": 7.4, "kH": 0.055, "pH": 1.06,
+    "dMaxM": 0.32, "kD": 0.031, "pD": 1.06, "t0Years": 2,
+    "wMaxM": 9.47, "kW": 0.043, "pW": 1.1
+  },
+  "calibration": {
+    "sourceIds": ["flora-of-china-acer-palmatum", "osu-japanese-maple-habit", "uiuc-japanese-maple-habit"],
+    "notes": "取伊利诺伊大学图示的低分枝、横向层叠宽冠，以绿叶型为例，不模拟垂枝或紫叶品种。叶长取俄勒冈州立大学园林材料范围中的 5–8 厘米。Flora of China 记雄花与两性花同株，4–5 月随新叶开放，只有两性花可结翅果，9 月果熟。corymb 简化半下垂的伞房状圆锥花序；花尺度指单花，果尺度指一枚带翅分果，并非一对的总翼展。胸径上限、枝间距、冠幅、生长曲线、始花年龄及色板是未经标定的控制值，不是实测值。",
+    "calibratedAt": "2026-12-05",
+    "calibrated": false
+  }
+}

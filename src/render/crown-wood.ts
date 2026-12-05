@@ -57,6 +57,7 @@ interface Bark {
 }
 const twigColors: Record<CrownHabit, string> = {
   'ascending-spurs': '#76654e', 'tiered-sprays': '#774d36',
+  'tiered-rosettes': '#928472',
   'spreading-dome': '#6e794f', 'light-framework': '#55362e',
 };
 
@@ -104,8 +105,18 @@ function sidesAt(b: Bark, s: Segment, center: Vec3, radius: number): number {
   // camera-facing card: neighbouring bearings follow their own local frames.
   // The trunk and larger limbs remain closed tubes at every age.
   const fine = s.order >= 3 && rel < (b.habit === 'spreading-dome' ? 0.00110 : 0.00065);
-  if ((fine || (b.habit === 'tiered-sprays' && s.order === 2 && rel < 0.00075)) && b.height > 4) return 2;
+  if ((fine || ((b.habit === 'tiered-sprays' || b.habit === 'tiered-rosettes') && s.order === 2 && rel < 0.00075)) && b.height > 4) return 2;
   return rel > 0.006 ? 8 : rel > 0.0022 ? 6 : rel > 0.0008 ? 5 : rel > 0.00038 ? 4 : 3;
+}
+
+function nextSides(b: Bark, s: Segment, center: Vec3, r: number, previous: number, fromY: number): number {
+  if (previous === 2) return 2;
+  const desired = Math.max(3, sidesAt(b, s, center, r));
+  // Two polygons of the same radius but different side counts have different
+  // outlines. On a short leader interval their connecting facets look like a shelf.
+  if ((b.habit === 'tiered-sprays' || b.habit === 'tiered-rosettes') && s.order === 0 && desired < previous &&
+      center[1] - fromY < 2 * s.radiusStart) return previous;
+  return desired;
 }
 
 function section(b: Bark, s: Segment, center: Vec3, axis: Vec3, spoke: Vec3, r: number,
@@ -251,15 +262,17 @@ export function drawWood(batch: Batch, model: TreeModel, spec: SpeciesPack, habi
       start = section(b, s, s.start, axial, spoke, s.radiusStart, years, chain[i]);
     }
     if (parent < 0) cap(batch, start, true);
+    let fromY = s.start[1];
     // Annual internodes can span an entire root flare. Sample its profile inside the
     // actual trunk segment; the flutes must narrow BEFORE the rest of the trunk does.
     if (s.order === 0 && b.flare > 0.04 && s.end[1] > s.start[1]) {
       for (const stop of [0.16, 0.39, 0.71, 1.15]) {
         const t = (b.baseY + stop * b.flareH - s.start[1]) / (s.end[1] - s.start[1]);
         if (t <= 0.015 || t >= 0.985) continue;
-        const ring = section(b, s, mix(s.start, s.end, t), axial, start.u,
-          lerp(s.radiusStart, s.radiusEnd, t), years, chain[i]);
-        bridge(batch, start, ring); start = ring;
+        const center = mix(s.start, s.end, t), r = lerp(s.radiusStart, s.radiusEnd, t);
+        const ring = section(b, s, center, axial, start.u, r, years, chain[i], false,
+          nextSides(b, s, center, r, start.p.length, fromY));
+        bridge(batch, start, ring); start = ring; fromY = center[1];
       }
     }
     const bisector = cont >= 0 ? add(axial, dir[cont]) : axial;
@@ -267,9 +280,9 @@ export function drawWood(batch: Batch, model: TreeModel, spec: SpeciesPack, habi
     const pointed = !children[i] && s.kind !== 'short-shoot' && s.radiusEnd < Math.max(0.0004, b.height * 0.00024)
       && s.radiusEnd < s.radiusStart * 0.92;
     const end = section(b, s, s.end, tangent, start.u, s.radiusEnd, years, chain[i], pointed,
-      start.p.length === 2 ? 2 : Math.max(3, sidesAt(b, s, s.end, s.radiusEnd)));
+      nextSides(b, s, s.end, s.radiusEnd, start.p.length, fromY));
     bridge(batch, start, end);
-    if (b.habit === 'light-framework' && s.order <= 1) {
+    if (b.habit === 'light-framework' && spec.bark.fissure === 'exfoliating' && s.order <= 1) {
       const r = (s.radiusStart + s.radiusEnd) * 0.5;
       lenticels(batch, b, start, end, len(sub(s.end, s.start)), r, paleFraction(r, years), seed[i]);
     }

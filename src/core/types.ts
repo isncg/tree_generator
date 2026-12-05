@@ -1,11 +1,7 @@
-export type Vec3 = [number, number, number];
+import type { SpeciesId } from '../species/catalog';
+export type { SpeciesId };
 
-export type SpeciesId =
-  | 'ginkgo-biloba'
-  | 'metasequoia-glyptostroboides'
-  | 'cinnamomum-camphora'
-  | 'salix-babylonica'
-  | 'betula-platyphylla';
+export type Vec3 = [number, number, number];
 
 export type Season = 'spring' | 'summer' | 'autumn' | 'winter';
 
@@ -20,7 +16,21 @@ export interface CrownShape {
   shape: 'conical' | 'columnar' | 'ovoid' | 'broad-ovoid' | 'rounded' | 'weeping' | 'irregular';
 }
 
-export type CrownHabit = 'ascending-spurs' | 'tiered-sprays' | 'spreading-dome' | 'light-framework';
+export type CrownHabit = 'ascending-spurs' | 'tiered-sprays' | 'spreading-dome' | 'light-framework' | 'tiered-rosettes';
+
+export interface CanopyLightParams {
+  cellSizeM: number;
+  extinction: number;
+  budSuppression: number;
+  shadeThreshold: number;
+  shadeYears: number;
+}
+
+export interface CanopyLightStats {
+  admittedShoots: number;
+  suppressedBuds: number;
+  shedShoots: number;
+}
 
 export interface PendulousCrown {
   scaffoldCount: number;
@@ -56,6 +66,9 @@ export interface SpeciesPack {
     directionNoise: number;
     pendulousCrown?: PendulousCrown;
     crownHabit?: CrownHabit;
+    /** A low fork shares the crown with the continuing leader; fine branches are scaled to the species' shoots. */
+    lowForkedCrown?: boolean;
+    canopyLight?: CanopyLightParams;
     basalShoots?: number;
     firstBranchHeightM?: number;
     branchTierGapM?: number;
@@ -92,11 +105,12 @@ export interface SpeciesPack {
     leafOutMonth: number;
     leafFallMonth: number | null;
     evergreen: boolean;
+    flowerBeforeLeafOut?: boolean;
   };
   reproductive: {
-    breedingSystem: 'dioecious' | 'monoecious' | 'hermaphroditic';
+    breedingSystem: 'dioecious' | 'monoecious' | 'hermaphroditic' | 'androdioecious' | 'andromonoecious';
     maturityAgeYears: number;
-    flowerType: 'catkin' | 'cone' | 'panicle' | 'spike' | 'solitary';
+    flowerType: 'catkin' | 'cone' | 'panicle' | 'spike' | 'solitary' | 'corymb' | 'cyme';
     fruitType: 'cone' | 'berry' | 'capsule' | 'samara' | 'drupe' | 'seed' | 'nut';
     flowerColor: string;
     fruitColorImmature: string;
@@ -106,6 +120,12 @@ export interface SpeciesPack {
     floweringMonths: number[];
     fruitingMonths: number[];
     cropDensity: number;
+    /** Peak-flowering display on live axils/tips; extra flowers are never extra fruit. */
+    peakBloom?: { density: number; maxSites: number };
+    /** For leaf-axil flowering: fraction of sampled flower sites retained as fruit (a display parameter). */
+    axilFruitSet?: number;
+    /** Pollen and seed cones occupy different shoots, even during overlapping seasons. */
+    independentConeSites?: boolean;
     placement: 'short-shoot' | 'axillary' | 'terminal' | 'pendulous' | 'branch-tip';
     geometry: { flower: string; fruit: string };
   };
@@ -179,6 +199,7 @@ export interface ReproductiveOrgan {
 }
 
 export interface TreeStats {
+  canopyLight?: CanopyLightStats;
   heightM: number;
   dbhM: number;
   crownWidthM: number;
@@ -199,7 +220,7 @@ export interface TreeModel {
   engineVersion: string;
   seed: number;
   age: number;
-  sex: 'male' | 'female' | 'monoecious' | 'hermaphroditic';
+  sex: 'male' | 'female' | 'monoecious' | 'hermaphroditic' | 'andromonoecious';
   segments: Segment[];
   leaves: LeafAssembly[];
   organs: ReproductiveOrgan[];

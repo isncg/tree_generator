@@ -34,6 +34,30 @@
           <button data-season="autumn" type="button">秋</button>
           <button data-season="winter" type="button">冬</button>
         </div>
+        <section id="willow-phenology" aria-label="垂柳物候" hidden>
+          <label id="willow-spring" for="willow-month" hidden>
+            <span>春季月份</span>
+            <select id="willow-month">
+              <option value="3">三月 · 早春</option>
+              <option value="4" selected>四月 · 仲春</option>
+              <option value="5">五月 · 晚春</option>
+            </select>
+          </label>
+          <div id="willow-counts" aria-live="polite">本期实绘：花序 <b id="willow-flowers">0</b>　果序 <b id="willow-fruits">0</b></div>
+          <div class="row">
+            <button id="willow-inspect" type="button" disabled>看花序 / 果序</button>
+            <button id="willow-inspect-other" type="button" hidden>看果序</button>
+          </div>
+          <div id="willow-focus-note" role="status"></div>
+        </section>
+        <section id="garden-detail" aria-label="花果近景" hidden>
+          <div class="row">
+            <button type="button" data-garden="flower" hidden>看花</button>
+            <button type="button" data-garden="fruit" hidden>看果</button>
+            <button type="button" data-garden="back" hidden>返回全树</button>
+          </div>
+          <div role="status"></div>
+        </section>
         <label class="check">
           <input id="leaves" type="checkbox" checked />
           <span>显示叶片</span>

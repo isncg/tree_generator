@@ -17,6 +17,7 @@ for (const file of files) {
   const pack = JSON.parse(fs.readFileSync(full, 'utf8')) as SpeciesPack;
   const ok = validate(pack);
   const errors: string[] = [];
+  if (file !== `${pack.id}.json`) errors.push('file name must match the species id');
   if (!ok) {
     for (const e of validate.errors ?? []) {
       errors.push(`${e.instancePath || '/'} ${e.message ?? 'invalid'}`);
@@ -59,10 +60,24 @@ function semanticErrors(p: SpeciesPack): string[] {
   }
 
   const habit = p.architecture.crownHabit;
+  if (p.reproductive.peakBloom && (!habit || p.shoots.leafAssembly !== 'single' ||
+      !(p.reproductive.placement === 'branch-tip' || (p.reproductive.placement === 'axillary' && p.reproductive.axilFruitSet !== undefined)) ||
+      !['peach-blossom', 'osmanthus-flower', 'maple-flower', 'maple-corymb'].includes(p.reproductive.geometry.flower))) {
+    e.push('peakBloom needs supported broadleaf flowers on leaf axils or shoot tips');
+  }
+  if (p.architecture.lowForkedCrown && (p.architecture.trunk !== 'sympodial' || (habit !== 'spreading-dome' && habit !== 'light-framework'))) {
+    e.push('lowForkedCrown needs a sympodial broadleaf framework');
+  }
+  if (p.reproductive.axilFruitSet !== undefined && (!habit || p.reproductive.placement !== 'axillary' || p.shoots.leafAssembly !== 'single')) {
+    e.push('axilFruitSet needs a crown with single leaves and axillary flowers');
+  }
+  if (p.architecture.canopyLight && habit !== 'spreading-dome') {
+    e.push('canopyLight currently requires the spreading-dome habit');
+  }
   if (habit) {
-    const assembly = habit === 'ascending-spurs' ? 'fascicle' : habit === 'tiered-sprays' ? 'spray' : 'single';
+    const assembly = habit === 'ascending-spurs' || habit === 'tiered-rosettes' ? 'fascicle' : habit === 'tiered-sprays' ? 'spray' : 'single';
     if (p.shoots.leafAssembly !== assembly) e.push(`${habit} needs ${assembly} leaves`);
-    if (p.architecture.maxOrder < (habit === 'tiered-sprays' ? 3 : 4)) e.push(`${habit} needs more branch orders`);
+    if (p.architecture.maxOrder < (habit === 'tiered-sprays' || habit === 'tiered-rosettes' ? 3 : 4)) e.push(`${habit} needs more branch orders`);
   }
   for (let i = 1; i < p.morphology.crownShapeByAge.length; i++) {
     if (p.morphology.crownShapeByAge[i].ageYears <= p.morphology.crownShapeByAge[i - 1].ageYears) {
@@ -81,8 +96,14 @@ function semanticErrors(p: SpeciesPack): string[] {
   const ratio = p.growth.wMaxM / p.growth.hMaxM;
   if (Math.abs(ratio - mature) > 0.15) e.push(`wMax/hMax ${ratio.toFixed(2)} inconsistent with mature W/H ${mature.toFixed(2)}`);
   if (p.phenology.evergreen && p.phenology.leafFallMonth !== null) e.push('evergreen species must have leafFallMonth=null');
+  if (p.phenology.flowerBeforeLeafOut && (p.phenology.evergreen || !p.reproductive.floweringMonths.some(m => m >= 3 && m <= 5))) {
+    e.push('flowerBeforeLeafOut needs a spring-flowering deciduous species');
+  }
   if (!p.phenology.evergreen && p.phenology.leafFallMonth === null) e.push('deciduous species should have leafFallMonth');
   if (p.reproductive.maturityAgeYears > p.maxAgeYears) e.push('maturityAgeYears > maxAgeYears');
+  if (p.reproductive.independentConeSites && !(p.reproductive.breedingSystem === 'monoecious' && p.reproductive.flowerType === 'cone' && p.reproductive.fruitType === 'cone')) {
+    e.push('independentConeSites needs monoecious pollen/seed cones');
+  }
   for (const key of ['floweringMonths', 'fruitingMonths'] as const) {
     const months = p.reproductive[key];
     for (let i = 0; i < months.length; i++) {

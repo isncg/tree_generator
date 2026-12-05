@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0",
+  "id": "osmanthus-fragrans",
+  "version": "0.1.0",
+  "scientificName": "Osmanthus fragrans (Thunb.) Lour.",
+  "commonNames": { "zh": "桂花", "en": "Sweet Osmanthus" },
+  "family": "Oleaceae",
+  "habit": "tree",
+  "maxAgeYears": 140,
+  "morphology": {
+    "maxHeightM": 10,
+    "maxDbhM": 0.8,
+    "crownShapeByAge": [
+      { "ageYears": 3, "widthToHeight": 0.60, "shape": "ovoid" },
+      { "ageYears": 18, "widthToHeight": 0.82, "shape": "ovoid" },
+      { "ageYears": 55, "widthToHeight": 0.94, "shape": "rounded" }
+    ],
+    "buttress": 0,
+    "selfPruning": 0.12,
+    "seedlingRadiusM": 0.0035
+  },
+  "architecture": {
+    "crownHabit": "spreading-dome",
+    "lowForkedCrown": true,
+    "firstBranchHeightM": 0.43,
+    "branchTierGapM": 1.0,
+    "crownBaseRatioByAge": [
+      { "ageYears": 3, "ratio": 0.025 },
+      { "ageYears": 30, "ratio": 0.055 },
+      { "ageYears": 90, "ratio": 0.065 }
+    ],
+    "trunk": "sympodial",
+    "branchPattern": "opposite",
+    "maxOrder": 4,
+    "scaffoldAngleDeg": { "mean": 49, "sd": 9 },
+    "branchAngleByOrderDeg": [49, 47, 49, 55],
+    "apicalDominance": 0.56,
+    "weeping": 0,
+    "directionNoise": 0.17
+  },
+  "shoots": {
+    "internodeByOrderM": [0.13, 0.068, 0.04, 0.025],
+    "dimorphic": false,
+    "shortShootInternodeM": 0.003,
+    "leafAssembly": "single",
+    "assemblyLeafCount": { "min": 1, "max": 1 }
+  },
+  "leaves": {
+    "type": "broadleaf",
+    "arrangement": "opposite",
+    "phyllotaxisDeg": 90,
+    "bladeLengthM": { "min": 0.07, "max": 0.145 },
+    "bladeWidthM": { "min": 0.026, "max": 0.045 },
+    "petioleM": { "min": 0.008, "max": 0.015 },
+    "densityPerMeter": 24,
+    "colorSpring": "#738F53",
+    "colorSummer": "#315D42",
+    "colorAutumn": null,
+    "shape": "elliptic-leathery"
+  },
+  "bark": { "color": "#837D70", "roughness": 0.44, "fissure": "none", "exfoliation": 0 },
+  "phenology": { "leafOutMonth": 3, "leafFallMonth": null, "evergreen": true },
+  "reproductive": {
+    "breedingSystem": "androdioecious",
+    "maturityAgeYears": 8,
+    "flowerType": "cyme",
+    "fruitType": "drupe",
+    "flowerColor": "#ECCC77",
+    "fruitColorImmature": "#70845A",
+    "fruitColor": "#34283F",
+    "flowerSizeM": { "min": 0.005, "max": 0.008 },
+    "fruitSizeM": { "min": 0.01, "max": 0.015 },
+    "floweringMonths": [9, 10],
+    "fruitingMonths": [3],
+    "cropDensity": 0.48,
+    "peakBloom": { "density": 0.55, "maxSites": 1250 },
+    "axilFruitSet": 0.28,
+    "placement": "axillary",
+    "geometry": { "flower": "osmanthus-flower", "fruit": "osmanthus-drupe" }
+  },
+  "allometry": {
+    "heightDbhExponent": 0.76, "crownWidthRatio": 0.94, "leafAreaIndex": 4.5,
+    "pipeAlpha": 0.32, "pipeSafety": 1.1, "taper": 0.16
+  },
+  "growth": {
+    "hMaxM": 5.2, "kH": 0.067, "pH": 1.05,
+    "dMaxM": 0.26, "kD": 0.028, "pD": 1.08, "t0Years": 3,
+    "wMaxM": 4.89, "kW": 0.052, "pW": 1.08
+  },
+  "calibration": {
+    "sourceIds": ["flora-of-china-osmanthus-fragrans", "ncsu-fragrant-tea-olive-habit", "zhou-2022-osmanthus-androdioecy"],
+    "notes": "取自然开展的小乔木形，不模拟修成球的绿篱。北卡州立大学记树冠稠密、常绿革质叶对生。物候取 Flora of China 的秋花型：9–10 月叶腋聚伞花序开花，翌年 3 月紫黑核果成熟；不含四季桂的多次花期。Zhou 等记录雄株与两性株并存，只有两性株能结果；单花直径参考其表 3，不是整簇的宽度。季节快照不追踪跨年果实发育、授粉或实际性比。胸径上限、冠幅、层距、生长曲线、始花年龄、坐果比例及色板是未经标定的控制值，不是实测值。",
+    "calibratedAt": "2026-12-05",
+    "calibrated": false
+  }
+}

@@ -20,12 +20,15 @@ body {
 }
 
 #scene { display: block; width: 100%; height: 100%; }
+[hidden] { display: none !important; }
 
 #hud {
   position: fixed;
   top: 18px;
   left: 18px;
   width: 300px;
+  max-height: calc(100% - 36px);
+  overflow-y: auto;
   padding: 18px;
   background: var(--panel);
   border: 1px solid var(--line);
@@ -69,6 +72,18 @@ button.active { color: #1b2118; background: var(--accent); border-color: var(--a
 
 .seasons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 14px 0; }
 
+#willow-phenology { border-top: 1px solid var(--line); padding: 8px 0; }
+#willow-spring { display: flex; align-items: center; gap: 10px; margin: 0 0 7px; }
+#willow-spring > span { flex: none; margin: 0; }
+#willow-counts, #willow-focus-note { margin-bottom: 5px; }
+#willow-focus-note { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+#willow-phenology button { padding: 4px 10px; }
+#willow-phenology button:disabled { opacity: 0.5; cursor: default; }
+
+#garden-detail { border-top: 1px solid var(--line); padding: 8px 0 2px; }
+#garden-detail button { padding: 4px 10px; }
+#garden-detail [role="status"] { color: var(--muted); font-size: 12px; }
+
 label.check {
   display: flex;
   align-items: center;
@@ -93,4 +108,5 @@ label.check input { accent-color: var(--accent); }
 
 @media (max-width: 640px) {
   #hud { width: calc(100% - 24px); left: 12px; top: 12px; }
+  #hud:has(#willow-phenology:not([hidden])) { max-height: 40%; }
 }
