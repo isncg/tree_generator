@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "id": "salix-babylonica",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "scientificName": "Salix babylonica L.",
   "commonNames": {
     "zh": "垂柳",
@@ -35,7 +35,7 @@
     "seedlingRadiusM": 0.005
   },
   "architecture": {
-    "trunk": "monopodial",
+    "trunk": "sympodial",
     "branchPattern": "spiral",
     "maxOrder": 4,
     "scaffoldAngleDeg": {
@@ -50,7 +50,13 @@
     ],
     "apicalDominance": 0.5,
     "weeping": 1.0,
-    "directionNoise": 0.22
+    "directionNoise": 0.22,
+    "firstBranchHeightM": 2.4,
+    "pendulousCrown": {
+      "scaffoldCount": 8,
+      "shootDropM": { "min": 1.9, "max": 8.2 },
+      "twigColor": "#817342"
+    }
   },
   "shoots": {
     "internodeByOrderM": [
@@ -85,7 +91,7 @@
     },
     "densityPerMeter": 16,
     "colorSpring": "#9CBF62",
-    "colorSummer": "#5F8F45",
+    "colorSummer": "#77973E",
     "colorAutumn": "#B8A34A",
     "shape": "lanceolate"
   },
@@ -153,9 +159,10 @@
   },
   "calibration": {
     "sourceIds": [
-      "flora-of-china-salix"
+      "flora-of-china-salix",
+      "uf-ifas-enh734-figure1"
     ],
-    "notes": "v0.1 工程初值；花/果密度与物候待 M0 标定。",
+    "notes": "低分叉、开展的承重枝和帘状末梢参照 UF/IFAS ENH-734 图 1；枝长、密度为低多边形近似，不是照片实测值。",
     "calibratedAt": "2026-12-04",
     "calibrated": false
   }

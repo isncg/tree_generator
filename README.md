@@ -18,9 +18,9 @@ v1 目标物种：银杏、水杉、樟、垂柳、白桦。视觉风格是**低
 
 - [开发文档](docs/DEVELOPMENT.md)：目标、架构、API 契约、生成算法、低多边形渲染规范、测试与评估、里程碑、风险。
 - [植物学调研](docs/botany-research.md)：5 个物种的形态数据、构型特征、生成参数映射、调研缺口。
-- [银杏/水杉枝高与冬季照片分析](docs/branch-height-analysis.md)：枝下高、枝层间距、枝角与生成器偏差。
+- [银杏/水杉枝高与冬季照片分析](docs/branch-height-analysis.md)：照片中的枝下高、层距、枝角，以及当前模型样本的测量值。
 - [物种包 schema](schema/species.schema.json)：物种 JSON 的字段定义与校验规则。
-- [示例物种包](species/ginkgo-biloba.json)：银杏 v0.1（参数为初值，待 M0 标定）。
+- [示例物种包](species/ginkgo-biloba.json)：银杏 v0.3（短枝扇叶；参数待 M0 实测标定）。
 
 ## 当前状态
 
@@ -29,9 +29,9 @@ v1 目标物种：银杏、水杉、樟、垂柳、白桦。视觉风格是**低
 - [x] 物种包 schema v1.0，5 个物种包通过 AJV + 语义校验
 - [x] 确定性生长引擎（`src/core/growth.ts`）、低多边形几何（`src/render/geometry.ts`）、浏览器查看器（`src/main.ts`）
 - [x] 四季 / 花 / 果 / 球果 / 柔荑器官；银杏/水杉/樟/垂柳/白桦可切换
-- [x] 确定性、年龄子图、季节、DBH 标定、树干锥度、枝序粗细、分枝高度稳定性、枝层/冠基与叶量测试（13/13）
-- [ ] LOD0/LOD1 降级；当前单级约 15–28 万三角面，超过 60k 设计预算
-- [ ] 物种轮廓差异化、glTF 导出、照片 manifest 与自动评估
+- [x] 五种独立可辨的枝冠构型；回归测试覆盖多角度冠幅、活枝历史、胸径、叶组着生、四季和裸枝几何
+- [x] 默认种子 80 年夏季，五种树的实际网格均低于 60k 三角面（含当季器官；详见开发文档 §11.5）
+- [ ] 15k 远景 LOD、glTF 导出、照片 manifest 与自动照片评估
 - [ ] M0 实测数据补齐、M4/M5 评估与内部交付
 
 ## 快速开始
@@ -44,7 +44,12 @@ npm run build      # 生产构建
 npm run dev        # 打开 http://127.0.0.1:5173
 ```
 
-查看器左侧可选择物种、种子、年龄和季节，并可关闭叶片查看裸枝骨架；`docs/shots/` 有当前 5 物种截图。
+查看器左侧可选择物种、种子、年龄和季节，也可关闭叶片查看枝干。[五种树的夏季总览](docs/shots/contact.png)使用种子 `20261204`，树龄 80 年。
+
+- **垂柳**：[夏季](docs/shots/salix-babylonica-summer.png)可见下垂的叶幕；[同株冬季](docs/shots/salix-babylonica-winter.png)可见低位分叉和细长垂梢。
+- **银杏、水杉、樟、白桦**：[裸枝、侧面、秋冬与幼树](docs/shots/species-season-views.jpg)。冬季樟树保叶，其余三种落叶。
+
+参考照片的出处见[植物学调研](docs/botany-research.md#sources)。
 
 实现边界与已知问题见 `docs/DEVELOPMENT.md` 的「11.5 实现状态」。
 

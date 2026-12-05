@@ -3,6 +3,8 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { LeafAssembly, Season, Segment, SpeciesPack, TreeModel, Vec3 } from '../core/types';
 import { add, clamp, cross, dot, hexToRgb, len, lerp, mul, normalize, perpendicular, rotateAxis, sub } from '../core/math';
 import { leavesVisible, organPhase, seasonLeafColor } from '../species';
+import { pendulousMeshes } from './pendulous';
+import { crownMeshes } from './crown';
 
 export interface TreeMeshStats {
   triangles: number;
@@ -31,8 +33,18 @@ export function buildTreeGeometry(
   const leafBase = seasonLeafColor(spec, season);
   const showLeaves = options.showLeaves !== false && leavesVisible(spec, season);
   const phase = organPhase(spec, season);
+  const habit = spec.architecture.pendulousCrown;
+  const layered = spec.architecture.crownHabit;
+  const crown = habit ? pendulousMeshes(model, spec, habit, leafBase, showLeaves)
+    : layered ? crownMeshes(model, spec, layered, leafBase, showLeaves) : undefined;
+  if (crown) {
+    const { wood, blades, leafFaces } = crown;
+    geoms.push(wood);
+    if (blades) geoms.push(blades);
+    return finishTreeGeometry(geoms, model, spec, phase, undefined, leafFaces,
+      wood.getAttribute('position').count / 3, blades ? blades.getAttribute('position').count / 3 : 0);
+  }
   let leafFaces = 0;
-  let organInstances = 0;
 
   const denseWeeping = spec.architecture.weeping > 0.6;
   const order2Stride = 4;
@@ -175,10 +187,16 @@ export function buildTreeGeometry(
   }
 
   const leafTriangles = triangleCount(geoms) - branchTriangles;
+  return finishTreeGeometry(geoms, model, spec, phase, visible, leafFaces, branchTriangles, leafTriangles);
+}
 
+function finishTreeGeometry(geoms: THREE.BufferGeometry[], model: TreeModel, spec: SpeciesPack,
+  phase: ReturnType<typeof organPhase>, visible: Uint8Array | undefined, leafFaces: number,
+  branchTriangles: number, leafTriangles: number): BuiltTree {
+  let organInstances = 0;
   if (phase) {
     for (const organ of model.organs) {
-      if (!visible[organ.segmentId]) continue;
+      if (visible ? !visible[organ.segmentId] : model.segments[organ.segmentId].deathYear !== null) continue;
       if (organ.kind === 'flower' && phase !== 'flower') continue;
       if (organ.kind === 'fruit' && phase === 'flower' && model.sex === 'male') continue;
       const isFlower = phase === 'flower';

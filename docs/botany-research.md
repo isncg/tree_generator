@@ -59,6 +59,11 @@ v1 是**低多边形（low-poly）**风格：叶脉、树皮纹理、叶片透�
 | `flora-of-china-betula-platyphylla` | [5] | Betula platyphylla, Flora of China |
 | `shanghai-dbh-height-2019` | [6] | 上海市主要造林树种的胸径-树高模型研究 |
 | `jiangxi-ancient-ginkgo` | [7] | 江西省银杏古树资源及生长特性分析 |
+| `uf-ifas-enh734-figure1` | [8] | UF/IFAS ENH-734，图 1（成株整冠） |
+| `ncsu-ginkgo-habit` | [9] | NC State Plant Toolbox，银杏全树与叶簇图 |
+| `ncsu-dawn-redwood-habit` | [10] | NC State Plant Toolbox，水杉树形与落叶小枝 |
+| `uf-ifas-camphor-full-form` | [11] | UF/IFAS ENH326，成熟樟树的开展圆冠 |
+| `osu-asian-white-birch-habit` | [12] | Oregon State Landscape Plants，白桦树形与树皮 |
 
 新增来源时先加 ID，再在 Sources 里登记；不要复用 ID 指向不同文献。
 
@@ -382,6 +387,8 @@ v1 选 5 个物种，覆盖不同的构型维度，而不是选 5 个“好看�
 4. **灰黑纵裂树皮** [4]；水边个体常倾斜生长（观察描述，待核实）。
 5. **叶色偏黄绿**（工程目标，非植物志数据），不是鲜艳秋色。
 
+**垂柳的枝冠**：UF/IFAS 的整株照片 [8] 可见几根向外上方展开的大枝托起宽冠，细梢从枝端垂落，叶幕下缘高低不齐。模型分开生成承重枝、外伸侧枝和带狭叶的垂梢。见同株的[夏季叶幕](shots/salix-babylonica-summer.png)和[冬季枝形](shots/salix-babylonica-winter.png)。照片用于定性观察；枝长、密度和颜色未经实测标定。
+
 ### 5.6 待核实
 
 - 主轴类型（单轴/合轴）、低分叉比例。
@@ -567,3 +574,12 @@ v1 做四季花/果，每个物种包需要 `reproductive` 块。下表的月份
 [5] http://efloras.org/florataxon.aspx?flora_id=3&taxon_id=200006161 — Betula platyphylla, Flora of China
 [6] https://cdn.sciengine.com/doi/pdf/966CA3EA79F54D4E8FE5467244F6FF87 — 上海市主要造林树种的胸径-树高模型研究
 [7] http://xnldxb.ns.swfu.edu.cn/article/doi/10.11929/j.issn.2095-1914.2015.01.012 — 江西省银杏古树资源及生长特性分析
+[8] https://edis.ifas.ufl.edu/publication/ST576/pdf — *Salix babylonica: Weeping Willow*, UF/IFAS Extension，图 1（仅链接原出处，未转载照片）。
+
+[9] https://plants.ces.ncsu.edu/plants/ginkgo-biloba/ — *Ginkgo biloba*，NC State Extension Plant Toolbox；整树、短枝和扇形叶。普通种，不以柱形栽培品种为成年冠形目标。
+
+[10] https://plants.ces.ncsu.edu/plants/metasequoia-glyptostroboides/ — *Metasequoia glyptostroboides*，NC State Extension Plant Toolbox；主轴、圆锥冠和对生羽状小枝。枝下高仍采用本项目半开放生境，不套用每张照片。
+
+[11] https://ask.ifas.ufl.edu/publication/st167 — *Cinnamomum camphora: Camphor-Tree*，UF/IFAS Extension；观察成熟树宽圆的外轮廓和负重侧枝，不按单张照片推算绝对枝长。
+
+[12] https://landscapeplants.oregonstate.edu/plants/betula-platyphylla — *Betula platyphylla*，Oregon State University Landscape Plants；对照 habit / bark 图。只引用出处，不转载照片。

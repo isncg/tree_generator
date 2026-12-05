@@ -50,7 +50,20 @@ function semanticErrors(p: SpeciesPack): string[] {
   range('leaves.petioleM', p.leaves.petioleM);
   range('reproductive.flowerSizeM', p.reproductive.flowerSizeM);
   range('reproductive.fruitSizeM', p.reproductive.fruitSizeM);
+  if (p.architecture.pendulousCrown) {
+    if (p.architecture.crownHabit) e.push('crownHabit and pendulousCrown are mutually exclusive');
+    range('pendulousCrown.shootDropM', p.architecture.pendulousCrown.shootDropM);
+    if (p.architecture.maxOrder < 4 || p.shoots.leafAssembly !== 'single') {
+      e.push('pendulousCrown needs four branch orders and single leaves');
+    }
+  }
 
+  const habit = p.architecture.crownHabit;
+  if (habit) {
+    const assembly = habit === 'ascending-spurs' ? 'fascicle' : habit === 'tiered-sprays' ? 'spray' : 'single';
+    if (p.shoots.leafAssembly !== assembly) e.push(`${habit} needs ${assembly} leaves`);
+    if (p.architecture.maxOrder < (habit === 'tiered-sprays' ? 3 : 4)) e.push(`${habit} needs more branch orders`);
+  }
   for (let i = 1; i < p.morphology.crownShapeByAge.length; i++) {
     if (p.morphology.crownShapeByAge[i].ageYears <= p.morphology.crownShapeByAge[i - 1].ageYears) {
       e.push('crownShapeByAge: ages not strictly ascending');

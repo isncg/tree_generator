@@ -10,6 +10,9 @@ import type {
 } from './types';
 import { add, clamp, cross, dist, dot, len, mul, normalize, perpendicular, rotateAxis, randomUnit, sub } from './math';
 import { fnv1a32, sexFromSeed, stream } from './rng';
+import { growPendulous, pendulousRadii } from './pendulous';
+import { crownRadii, growLayeredCrown } from './layered-crown';
+
 
 const ENGINE_VERSION = '0.1.0';
 const MAX_ACTIVE_BUDS = 600;
@@ -64,6 +67,40 @@ export function generate(species: SpeciesPack, seed: number, ageInput: number): 
     nextTrunkTierY: species.architecture.firstBranchHeightM ?? 0.8,
     trunkTierGapM: species.architecture.branchTierGapM ?? 0.6,
   };
+  const habit = species.architecture.pendulousCrown;
+  if (habit) {
+    const crown = growPendulous(species, habit, seed, Math.ceil(age), (y) => heightTarget(species, y),
+      (light, rng) => makeLeafParams(species, light, rng),
+      (seg) => maybeAttachOrgan(state, seg, seg.birthYear, seg.lightAtBirth, stream(seed, seg.path, seg.birthYear, 'organ')));
+    state.segments = crown.segments;
+    state.leaves = crown.leaves;
+    const target = dbhTarget(species, age);
+    pendulousRadii(state.segments, age, target, species.morphology.seedlingRadiusM ?? 0.005);
+    const dbh = dbhOf(state);
+    if (dbh > 0 && target > 0) {
+      for (const seg of state.segments) { seg.radiusStart *= target / dbh; seg.radiusEnd *= target / dbh; }
+    }
+  } else if (species.architecture.crownHabit) {
+    const crown = growLayeredCrown(species, species.architecture.crownHabit, seed, age,
+      y => heightTarget(species,y), y => crownBaseRatioAtAge(species,y),
+      (light,rng) => makeLeafParams(species,light,rng),
+      seg => maybeAttachOrgan(state,seg,seg.birthYear,seg.lightAtBirth,stream(seed,seg.path,seg.birthYear,'organ')));
+    state.segments = crown.segments;
+    state.leaves = crown.leaves;
+    const target = dbhTarget(species,age);
+    crownRadii(state.segments,heightTarget(species,age),target,species.morphology.seedlingRadiusM ?? 0.005);
+    const dbh = dbhOf(state);
+    if (dbh > 0 && target > 0) for (const seg of state.segments) {
+      seg.radiusStart *= target/dbh; seg.radiusEnd *= target/dbh;
+    }
+  } else {
+    growAnnualBuds(state, age);
+  }
+  return finishModel(state, age, started);
+}
+
+function growAnnualBuds(state: BuildState, age: number): void {
+  const { species, seed } = state;
   let buds: Bud[] = [
     {
       path: '0',
@@ -180,6 +217,10 @@ export function generate(species: SpeciesPack, seed: number, ageInput: number): 
 
   applyCrownBasePruning(state, age, targetYear);
   assignRadii(state, age);
+}
+
+function finishModel(state: BuildState, age: number, started: number): TreeModel {
+  const { species, seed, sex, warnings } = state;
   const stats = computeStats(state, started);
   const bounds = computeBounds(state);
   const hash = canonicalHash(state, age);
@@ -439,13 +480,17 @@ function maybeAttachOrgan(
   const sizeM = range.min + (range.max - range.min) * rng.nextFloat();
   const normal = normalize(add(normalize(sub(seg.end, seg.start)), [0, 0.5, 0]));
   const count = spec.reproductive.fruitType === 'berry' || spec.reproductive.fruitType === 'cone' ? 1 + Math.floor(rng.nextFloat() * 3) : 1;
+  const t = Math.min(0.95, 0.45 + 0.5 * rng.nextFloat());
+  const axis = sub(seg.end, seg.start);
+  // t is a fraction on the actual wood, including a centimetre-long ginkgo spur.
+  const position = add(seg.start, mul(axis, t));
   state.organs.push({
     id: state.organs.length,
     path: `${seg.path}/o${state.organs.length}`,
     segmentId: seg.id,
     kind,
     geometryId,
-    position: add(seg.start, mul(normalize(add(seg.end, mul(seg.start, -1))), Math.min(0.95, 0.45 + 0.5 * rng.nextFloat()))),
+    position,
     normal,
     sizeM,
     birthYear: year,
@@ -667,6 +712,7 @@ function computeBounds(state: BuildState): { min: Vec3; max: Vec3 } {
     max[2] = Math.max(max[2], p[2]);
   };
   for (const s of state.segments) {
+    if (s.deathYear !== null) continue;
     addPoint(s.start);
     addPoint(s.end);
   }

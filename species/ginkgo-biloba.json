@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "id": "ginkgo-biloba",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "scientificName": "Ginkgo biloba L.",
   "commonNames": {
     "zh": "银杏",
@@ -34,6 +34,7 @@
     "selfPruning": 0.25
   },
   "architecture": {
+    "crownHabit": "ascending-spurs",
     "trunk": "monopodial",
     "branchPattern": "spiral",
     "maxOrder": 4,
@@ -182,9 +183,10 @@
   "calibration": {
     "sourceIds": [
       "flora-of-china-ginkgo",
-      "jiangxi-ancient-ginkgo"
+      "jiangxi-ancient-ginkgo",
+      "ncsu-ginkgo-habit"
     ],
-    "notes": "v0.1 示例值；生长曲线与冠形反馈参数待 M0 标定。",
+    "notes": "参照成树与幼树的上扬主枝、年龄冠形和短枝叶簇；包内比例仍为工程初值。",
     "calibratedAt": "2026-12-04",
     "calibrated": false
   }

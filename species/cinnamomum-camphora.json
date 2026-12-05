@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "id": "cinnamomum-camphora",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "scientificName": "Cinnamomum camphora (L.) J. Presl",
   "commonNames": {
     "zh": "樟",
@@ -21,12 +21,12 @@
       },
       {
         "ageYears": 50,
-        "widthToHeight": 0.85,
+        "widthToHeight": 1.05,
         "shape": "broad-ovoid"
       },
       {
         "ageYears": 150,
-        "widthToHeight": 1.0,
+        "widthToHeight": 1.2,
         "shape": "broad-ovoid"
       }
     ],
@@ -35,6 +35,9 @@
     "seedlingRadiusM": 0.005
   },
   "architecture": {
+    "crownHabit": "spreading-dome",
+    "firstBranchHeightM": 2.1,
+    "branchTierGapM": 1.75,
     "trunk": "monopodial",
     "branchPattern": "spiral",
     "maxOrder": 4,
@@ -149,15 +152,16 @@
     "kD": 0.01,
     "pD": 1.0,
     "t0Years": 4,
-    "wMaxM": 22,
+    "wMaxM": 27.5,
     "kW": 0.03,
     "pW": 1.0
   },
   "calibration": {
     "sourceIds": [
-      "flora-of-china-cinnamomum"
+      "flora-of-china-cinnamomum",
+      "uf-ifas-camphor-full-form"
     ],
-    "notes": "v0.1 工程初值；花/果密度与物候待 M0 标定。",
+    "notes": "参照完整成树的宽圆树冠、弯展承重枝和相互搭接的常绿冠团，不模拟修剪树；枝长叶量为工程初值。",
     "calibratedAt": "2026-12-04",
     "calibrated": false
   }

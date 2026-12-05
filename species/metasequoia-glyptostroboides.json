@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "id": "metasequoia-glyptostroboides",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "scientificName": "Metasequoia glyptostroboides Hu & W. C. Cheng",
   "commonNames": {
     "zh": "水杉",
@@ -35,6 +35,7 @@
     "seedlingRadiusM": 0.006
   },
   "architecture": {
+    "crownHabit": "tiered-sprays",
     "trunk": "monopodial",
     "branchPattern": "whorled",
     "maxOrder": 3,
@@ -180,9 +181,10 @@
   },
   "calibration": {
     "sourceIds": [
-      "flora-of-china-metasequoia"
+      "flora-of-china-metasequoia",
+      "ncsu-dawn-redwood-habit"
     ],
-    "notes": "v0.1 工程初值；花/果密度与物候待 M0 标定。",
+    "notes": "参照开放木中央领导干、逐层收尖的羽状枝片。保留本包的自疏生境；尺度未实测。",
     "calibratedAt": "2026-12-04",
     "calibrated": false
   }

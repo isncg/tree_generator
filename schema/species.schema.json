@@ -160,6 +160,20 @@
         "apicalDominance": { "type": "number", "minimum": 0, "maximum": 1 },
         "weeping": { "type": "number", "minimum": 0, "maximum": 1 },
         "directionNoise": { "type": "number", "minimum": 0, "maximum": 1 },
+        "crownHabit": {
+          "enum": ["ascending-spurs", "tiered-sprays", "spreading-dome", "light-framework"],
+          "description": "上扬长短枝、分层羽状冠、开展圆冠或疏透枝网。留空的包沿用通用芽模型。"
+        },
+        "pendulousCrown": {
+          "type": "object", "additionalProperties": false,
+          "required": ["scaffoldCount", "shootDropM", "twigColor"],
+          "properties": {
+            "scaffoldCount": { "type": "integer", "minimum": 4, "maximum": 12 },
+            "shootDropM": { "$ref": "#/$defs/range" },
+            "twigColor": { "$ref": "#/$defs/hexColor" }
+          },
+          "description": "低位分叉的开展冠；长垂梢长在承重枝外侧，而不是让主枝一起下垂"
+        },
         "basalShoots": {
           "type": "integer",
           "minimum": 0,

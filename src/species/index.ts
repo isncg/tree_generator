@@ -29,19 +29,7 @@ export function getSpecies(id: string): SpeciesPack {
   return spec;
 }
 
-export function crownRatioAtAge(spec: SpeciesPack, age: number): number {
-  const points = spec.morphology.crownShapeByAge;
-  if (age <= points[0].ageYears) return points[0].widthToHeight;
-  for (let i = 1; i < points.length; i++) {
-    if (age <= points[i].ageYears) {
-      const a = points[i - 1];
-      const b = points[i];
-      const t = (age - a.ageYears) / Math.max(1e-6, b.ageYears - a.ageYears);
-      return a.widthToHeight + (b.widthToHeight - a.widthToHeight) * t;
-    }
-  }
-  return points[points.length - 1].widthToHeight;
-}
+export { crownRatioAtAge } from '../core/layered-crown';
 
 export function seasonMonths(season: Season): number[] {
   return season === 'spring' ? [3, 4, 5] : season === 'summer' ? [6, 7, 8] : season === 'autumn' ? [9, 10, 11] : [12, 1, 2];

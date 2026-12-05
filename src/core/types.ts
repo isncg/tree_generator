@@ -20,6 +20,14 @@ export interface CrownShape {
   shape: 'conical' | 'columnar' | 'ovoid' | 'broad-ovoid' | 'rounded' | 'weeping' | 'irregular';
 }
 
+export type CrownHabit = 'ascending-spurs' | 'tiered-sprays' | 'spreading-dome' | 'light-framework';
+
+export interface PendulousCrown {
+  scaffoldCount: number;
+  shootDropM: Range;
+  twigColor: string;
+}
+
 export interface SpeciesPack {
   schemaVersion: '1.0';
   id: SpeciesId;
@@ -46,6 +54,8 @@ export interface SpeciesPack {
     apicalDominance: number;
     weeping: number;
     directionNoise: number;
+    pendulousCrown?: PendulousCrown;
+    crownHabit?: CrownHabit;
     basalShoots?: number;
     firstBranchHeightM?: number;
     branchTierGapM?: number;

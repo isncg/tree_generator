@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "id": "betula-platyphylla",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "scientificName": "Betula platyphylla Sukaczev",
   "commonNames": {
     "zh": "白桦",
@@ -35,6 +35,10 @@
     "seedlingRadiusM": 0.004
   },
   "architecture": {
+    "crownHabit": "light-framework",
+    "firstBranchHeightM": 1.15,
+    "branchTierGapM": 1.4,
+    "crownBaseRatioByAge": [{ "ageYears": 5, "ratio": 0.07 }, { "ageYears": 40, "ratio": 0.21 }, { "ageYears": 120, "ratio": 0.25 }],
     "trunk": "monopodial",
     "branchPattern": "spiral",
     "maxOrder": 4,
@@ -154,9 +158,10 @@
   },
   "calibration": {
     "sourceIds": [
-      "flora-of-china-betula-platyphylla"
+      "flora-of-china-betula-platyphylla",
+      "osu-asian-white-birch-habit"
     ],
-    "notes": "v0.1 工程初值；花/果密度与物候待 M0 标定。",
+    "notes": "参照白桦的疏透树冠、浅色主干和暗色细枝，不采用垂枝桦轮廓；比例与密度未实测。",
     "calibratedAt": "2026-12-04",
     "calibrated": false
   }
