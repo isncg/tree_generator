@@ -1,0 +1,27 @@
+{
+  "name": "tree-generator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic low-poly tree generator (species, seed, age) with a WebGL viewer.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "validate": "tsx scripts/validate-species.ts",
+    "test": "vitest run",
+    "debug": "tsx scripts/debug.ts"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/three": "^0.187.0",
+    "ajv": "^8.20.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

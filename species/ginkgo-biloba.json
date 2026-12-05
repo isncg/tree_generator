@@ -1,0 +1,191 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ginkgo-biloba",
+  "version": "0.2.0",
+  "scientificName": "Ginkgo biloba L.",
+  "commonNames": {
+    "zh": "银杏",
+    "en": "Ginkgo"
+  },
+  "family": "Ginkgoaceae",
+  "habit": "tree",
+  "maxAgeYears": 300,
+  "morphology": {
+    "maxHeightM": 40,
+    "maxDbhM": 4.0,
+    "crownShapeByAge": [
+      {
+        "ageYears": 10,
+        "widthToHeight": 0.45,
+        "shape": "conical"
+      },
+      {
+        "ageYears": 50,
+        "widthToHeight": 0.75,
+        "shape": "ovoid"
+      },
+      {
+        "ageYears": 150,
+        "widthToHeight": 0.95,
+        "shape": "broad-ovoid"
+      }
+    ],
+    "buttress": 0.15,
+    "selfPruning": 0.25
+  },
+  "architecture": {
+    "trunk": "monopodial",
+    "branchPattern": "spiral",
+    "maxOrder": 4,
+    "scaffoldAngleDeg": {
+      "mean": 45,
+      "sd": 8
+    },
+    "branchAngleByOrderDeg": [
+      45,
+      50,
+      55,
+      60
+    ],
+    "apicalDominance": 0.75,
+    "weeping": 0.0,
+    "directionNoise": 0.18,
+    "firstBranchHeightM": 0.8,
+    "branchTierGapM": 0.8,
+    "crownBaseRatioByAge": [
+      {
+        "ageYears": 5,
+        "ratio": 0.03
+      },
+      {
+        "ageYears": 20,
+        "ratio": 0.08
+      },
+      {
+        "ageYears": 80,
+        "ratio": 0.15
+      },
+      {
+        "ageYears": 150,
+        "ratio": 0.2
+      },
+      {
+        "ageYears": 300,
+        "ratio": 0.25
+      }
+    ],
+    "branchAngleByCrownThirdDeg": {
+      "lower": 65,
+      "middle": 50,
+      "upper": 38
+    }
+  },
+  "shoots": {
+    "internodeByOrderM": [
+      0.22,
+      0.04,
+      0.03,
+      0.02
+    ],
+    "dimorphic": true,
+    "shortShootInternodeM": 0.002,
+    "leafAssembly": "fascicle",
+    "assemblyLeafCount": {
+      "min": 3,
+      "max": 8
+    }
+  },
+  "leaves": {
+    "type": "fan",
+    "arrangement": "fascicled",
+    "phyllotaxisDeg": 137.5,
+    "bladeLengthM": {
+      "min": 0.05,
+      "max": 0.1
+    },
+    "bladeWidthM": {
+      "min": 0.05,
+      "max": 0.08
+    },
+    "petioleM": {
+      "min": 0.03,
+      "max": 0.1
+    },
+    "densityPerMeter": 18,
+    "colorSpring": "#8FBF5A",
+    "colorSummer": "#5F8F3E",
+    "colorAutumn": "#E3B52B",
+    "shape": "fan-notched"
+  },
+  "bark": {
+    "color": "#6F665C",
+    "roughness": 0.75,
+    "fissure": "vertical",
+    "exfoliation": 0.0
+  },
+  "phenology": {
+    "leafOutMonth": 4,
+    "leafFallMonth": 11,
+    "evergreen": false
+  },
+  "reproductive": {
+    "breedingSystem": "dioecious",
+    "maturityAgeYears": 25,
+    "flowerType": "cone",
+    "fruitType": "seed",
+    "flowerColor": "#D8D2B0",
+    "fruitColorImmature": "#6F8F4A",
+    "fruitColor": "#E0A526",
+    "flowerSizeM": {
+      "min": 0.012,
+      "max": 0.022
+    },
+    "fruitSizeM": {
+      "min": 0.025,
+      "max": 0.035
+    },
+    "floweringMonths": [
+      3,
+      4
+    ],
+    "fruitingMonths": [
+      9,
+      10
+    ],
+    "cropDensity": 0.5,
+    "placement": "short-shoot",
+    "geometry": {
+      "flower": "ginkgo-pollen-cone",
+      "fruit": "ginkgo-seed"
+    }
+  },
+  "allometry": {
+    "heightDbhExponent": 0.85,
+    "crownWidthRatio": 0.95,
+    "leafAreaIndex": 3.5,
+    "pipeAlpha": 0.35,
+    "pipeSafety": 1.1,
+    "taper": 0.15
+  },
+  "growth": {
+    "hMaxM": 32,
+    "kH": 0.02,
+    "pH": 1.0,
+    "dMaxM": 1.8,
+    "kD": 0.004,
+    "pD": 1.0,
+    "t0Years": 5,
+    "wMaxM": 30,
+    "kW": 0.02,
+    "pW": 1.0
+  },
+  "calibration": {
+    "sourceIds": [
+      "flora-of-china-ginkgo",
+      "jiangxi-ancient-ginkgo"
+    ],
+    "notes": "v0.1 示例值；生长曲线与冠形反馈参数待 M0 标定。",
+    "calibratedAt": "2026-12-04",
+    "calibrated": false
+  }
+}

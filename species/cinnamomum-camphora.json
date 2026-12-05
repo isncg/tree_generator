@@ -1,0 +1,164 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cinnamomum-camphora",
+  "version": "0.1.0",
+  "scientificName": "Cinnamomum camphora (L.) J. Presl",
+  "commonNames": {
+    "zh": "樟",
+    "en": "Camphor Tree"
+  },
+  "family": "Lauraceae",
+  "habit": "tree",
+  "maxAgeYears": 300,
+  "morphology": {
+    "maxHeightM": 30,
+    "maxDbhM": 3.0,
+    "crownShapeByAge": [
+      {
+        "ageYears": 10,
+        "widthToHeight": 0.55,
+        "shape": "ovoid"
+      },
+      {
+        "ageYears": 50,
+        "widthToHeight": 0.85,
+        "shape": "broad-ovoid"
+      },
+      {
+        "ageYears": 150,
+        "widthToHeight": 1.0,
+        "shape": "broad-ovoid"
+      }
+    ],
+    "buttress": 0.2,
+    "selfPruning": 0.4,
+    "seedlingRadiusM": 0.005
+  },
+  "architecture": {
+    "trunk": "monopodial",
+    "branchPattern": "spiral",
+    "maxOrder": 4,
+    "scaffoldAngleDeg": {
+      "mean": 50,
+      "sd": 10
+    },
+    "branchAngleByOrderDeg": [
+      50,
+      55,
+      60,
+      60
+    ],
+    "apicalDominance": 0.55,
+    "weeping": 0.0,
+    "directionNoise": 0.2
+  },
+  "shoots": {
+    "internodeByOrderM": [
+      0.22,
+      0.1,
+      0.05,
+      0.03
+    ],
+    "dimorphic": false,
+    "shortShootInternodeM": 0.002,
+    "leafAssembly": "single",
+    "assemblyLeafCount": {
+      "min": 1,
+      "max": 1
+    }
+  },
+  "leaves": {
+    "type": "broadleaf",
+    "arrangement": "alternate",
+    "phyllotaxisDeg": 137.5,
+    "bladeLengthM": {
+      "min": 0.06,
+      "max": 0.12
+    },
+    "bladeWidthM": {
+      "min": 0.025,
+      "max": 0.055
+    },
+    "petioleM": {
+      "min": 0.02,
+      "max": 0.03
+    },
+    "densityPerMeter": 12,
+    "colorSpring": "#6E9A4E",
+    "colorSummer": "#2F5D3A",
+    "colorAutumn": null,
+    "shape": "ovate"
+  },
+  "bark": {
+    "color": "#8A6B4A",
+    "roughness": 0.7,
+    "fissure": "vertical",
+    "exfoliation": 0.0
+  },
+  "phenology": {
+    "leafOutMonth": 3,
+    "leafFallMonth": null,
+    "evergreen": true
+  },
+  "reproductive": {
+    "breedingSystem": "hermaphroditic",
+    "maturityAgeYears": 20,
+    "flowerType": "panicle",
+    "fruitType": "berry",
+    "flowerColor": "#D9D6A6",
+    "fruitColorImmature": "#4E7A3E",
+    "fruitColor": "#3B2A4A",
+    "flowerSizeM": {
+      "min": 0.002,
+      "max": 0.004
+    },
+    "fruitSizeM": {
+      "min": 0.006,
+      "max": 0.008
+    },
+    "floweringMonths": [
+      4,
+      5
+    ],
+    "fruitingMonths": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "cropDensity": 0.6,
+    "placement": "axillary",
+    "geometry": {
+      "flower": "camphor-flower",
+      "fruit": "camphor-berry"
+    }
+  },
+  "allometry": {
+    "heightDbhExponent": 0.85,
+    "crownWidthRatio": 1.0,
+    "leafAreaIndex": 4.0,
+    "pipeAlpha": 0.35,
+    "pipeSafety": 1.1,
+    "taper": 0.12
+  },
+  "growth": {
+    "hMaxM": 22,
+    "kH": 0.03,
+    "pH": 1.0,
+    "dMaxM": 1.5,
+    "kD": 0.01,
+    "pD": 1.0,
+    "t0Years": 4,
+    "wMaxM": 22,
+    "kW": 0.03,
+    "pW": 1.0
+  },
+  "calibration": {
+    "sourceIds": [
+      "flora-of-china-cinnamomum"
+    ],
+    "notes": "v0.1 工程初值；花/果密度与物候待 M0 标定。",
+    "calibratedAt": "2026-12-04",
+    "calibrated": false
+  }
+}

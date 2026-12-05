@@ -1,0 +1,189 @@
+{
+  "schemaVersion": "1.0",
+  "id": "metasequoia-glyptostroboides",
+  "version": "0.2.0",
+  "scientificName": "Metasequoia glyptostroboides Hu & W. C. Cheng",
+  "commonNames": {
+    "zh": "水杉",
+    "en": "Dawn Redwood"
+  },
+  "family": "Cupressaceae",
+  "habit": "tree",
+  "maxAgeYears": 200,
+  "morphology": {
+    "maxHeightM": 50,
+    "maxDbhM": 2.5,
+    "crownShapeByAge": [
+      {
+        "ageYears": 10,
+        "widthToHeight": 0.3,
+        "shape": "conical"
+      },
+      {
+        "ageYears": 50,
+        "widthToHeight": 0.45,
+        "shape": "conical"
+      },
+      {
+        "ageYears": 150,
+        "widthToHeight": 0.6,
+        "shape": "broad-ovoid"
+      }
+    ],
+    "buttress": 0.35,
+    "selfPruning": 0.35,
+    "seedlingRadiusM": 0.006
+  },
+  "architecture": {
+    "trunk": "monopodial",
+    "branchPattern": "whorled",
+    "maxOrder": 3,
+    "scaffoldAngleDeg": {
+      "mean": 35,
+      "sd": 6
+    },
+    "branchAngleByOrderDeg": [
+      30,
+      45,
+      55
+    ],
+    "apicalDominance": 0.9,
+    "weeping": 0.1,
+    "directionNoise": 0.15,
+    "firstBranchHeightM": 0.9,
+    "branchTierGapM": 1.8,
+    "crownBaseRatioByAge": [
+      {
+        "ageYears": 5,
+        "ratio": 0.12
+      },
+      {
+        "ageYears": 20,
+        "ratio": 0.22
+      },
+      {
+        "ageYears": 50,
+        "ratio": 0.3
+      },
+      {
+        "ageYears": 100,
+        "ratio": 0.35
+      },
+      {
+        "ageYears": 200,
+        "ratio": 0.4
+      }
+    ],
+    "branchAngleByCrownThirdDeg": {
+      "lower": 80,
+      "middle": 60,
+      "upper": 40
+    }
+  },
+  "shoots": {
+    "internodeByOrderM": [
+      0.3,
+      0.15,
+      0.04
+    ],
+    "dimorphic": false,
+    "shortShootInternodeM": 0.002,
+    "leafAssembly": "spray",
+    "assemblyLeafCount": {
+      "min": 30,
+      "max": 50
+    }
+  },
+  "leaves": {
+    "type": "needle",
+    "arrangement": "opposite",
+    "phyllotaxisDeg": 90,
+    "bladeLengthM": {
+      "min": 0.008,
+      "max": 0.015
+    },
+    "bladeWidthM": {
+      "min": 0.0012,
+      "max": 0.002
+    },
+    "petioleM": {
+      "min": 0.0005,
+      "max": 0.001
+    },
+    "densityPerMeter": 45,
+    "colorSpring": "#9DBB6A",
+    "colorSummer": "#4E7A46",
+    "colorAutumn": "#C65A2E",
+    "shape": "linear"
+  },
+  "bark": {
+    "color": "#7A5B43",
+    "roughness": 0.8,
+    "fissure": "exfoliating",
+    "exfoliation": 0.5
+  },
+  "phenology": {
+    "leafOutMonth": 3,
+    "leafFallMonth": 11,
+    "evergreen": false
+  },
+  "reproductive": {
+    "breedingSystem": "monoecious",
+    "maturityAgeYears": 15,
+    "flowerType": "cone",
+    "fruitType": "cone",
+    "flowerColor": "#8B6A4A",
+    "fruitColorImmature": "#6E7A4A",
+    "fruitColor": "#6B4A2F",
+    "flowerSizeM": {
+      "min": 0.0025,
+      "max": 0.0055
+    },
+    "fruitSizeM": {
+      "min": 0.014,
+      "max": 0.025
+    },
+    "floweringMonths": [
+      2,
+      3
+    ],
+    "fruitingMonths": [
+      10,
+      11
+    ],
+    "cropDensity": 0.5,
+    "placement": "branch-tip",
+    "geometry": {
+      "flower": "metasequoia-pollen-cone",
+      "fruit": "metasequoia-cone"
+    }
+  },
+  "allometry": {
+    "heightDbhExponent": 0.9,
+    "crownWidthRatio": 0.6,
+    "leafAreaIndex": 3.0,
+    "pipeAlpha": 0.35,
+    "pipeSafety": 1.1,
+    "taper": 0.2
+  },
+  "growth": {
+    "hMaxM": 35,
+    "kH": 0.06,
+    "pH": 1.0,
+    "dMaxM": 1.2,
+    "kD": 0.02,
+    "pD": 1.0,
+    "t0Years": 3,
+    "wMaxM": 16,
+    "kW": 0.05,
+    "pW": 1.0
+  },
+  "calibration": {
+    "sourceIds": [
+      "flora-of-china-metasequoia"
+    ],
+    "notes": "v0.1 工程初值；花/果密度与物候待 M0 标定。",
+    "calibratedAt": "2026-12-04",
+    "calibrated": false
+  }
+}

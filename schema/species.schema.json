@@ -1,0 +1,480 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tree-generator.local/schema/species.schema.json",
+  "title": "SpeciesPack",
+  "description": "植物 3D 生成器的物种参数包。所有长度单位为米，角度单位为度。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "version",
+    "scientificName",
+    "commonNames",
+    "family",
+    "habit",
+    "maxAgeYears",
+    "morphology",
+    "architecture",
+    "shoots",
+    "leaves",
+    "bark",
+    "phenology",
+    "reproductive",
+    "allometry",
+    "growth",
+    "calibration"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0",
+      "description": "物种包 schema 版本"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "稳定 ID，用作 generate() 的 species 参数"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "物种包 semver；改变 canonical 结果的修改升 major"
+    },
+    "scientificName": {
+      "type": "string",
+      "minLength": 3
+    },
+    "commonNames": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["zh", "en"],
+      "properties": {
+        "zh": { "type": "string", "minLength": 1 },
+        "en": { "type": "string", "minLength": 1 }
+      }
+    },
+    "family": {
+      "type": "string",
+      "minLength": 2
+    },
+    "habit": {
+      "enum": ["tree", "shrub"],
+      "description": "生活型；v1 只实现 tree"
+    },
+    "maxAgeYears": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 2000,
+      "description": "工程年龄上限，不是生物学寿命"
+    },
+    "morphology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["maxHeightM", "maxDbhM", "crownShapeByAge", "buttress", "selfPruning"],
+      "properties": {
+        "maxHeightM": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 120,
+          "description": "物种记录最大树高"
+        },
+        "maxDbhM": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 10,
+          "description": "物种记录最大胸径"
+        },
+        "crownShapeByAge": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["ageYears", "widthToHeight", "shape"],
+            "properties": {
+              "ageYears": { "type": "number", "exclusiveMinimum": 0 },
+              "widthToHeight": { "type": "number", "exclusiveMinimum": 0.05, "maximum": 2.0 },
+              "shape": {
+                "enum": ["conical", "columnar", "ovoid", "broad-ovoid", "rounded", "weeping", "irregular"]
+              }
+            }
+          },
+          "description": "按年龄的冠幅/树高比目标；用于冠形反馈"
+        },
+        "buttress": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "板根/基部膨大强度"
+        },
+        "selfPruning": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "自疏强度；越大下部枝条越早脱落"
+        },
+        "seedlingRadiusM": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 0.05,
+          "default": 0.005,
+          "description": "一年生苗主干基部半径；可选，默认 5 mm"
+        }
+      }
+    },
+    "architecture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "trunk",
+        "branchPattern",
+        "maxOrder",
+        "scaffoldAngleDeg",
+        "branchAngleByOrderDeg",
+        "apicalDominance",
+        "weeping",
+        "directionNoise"
+      ],
+      "properties": {
+        "trunk": { "enum": ["monopodial", "sympodial"] },
+        "branchPattern": { "enum": ["whorled", "alternate", "opposite", "spiral"] },
+        "maxOrder": { "type": "integer", "minimum": 1, "maximum": 6 },
+        "scaffoldAngleDeg": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mean", "sd"],
+          "properties": {
+            "mean": { "type": "number", "minimum": 0, "maximum": 90 },
+            "sd": { "type": "number", "minimum": 0, "maximum": 30 }
+          },
+          "description": "一级骨架枝与主干轴的夹角"
+        },
+        "branchAngleByOrderDeg": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": { "type": "number", "minimum": 0, "maximum": 90 },
+          "description": "各枝序的子枝与父枝轴夹角均值；索引 0 对应 order 1，数组长度可小于 maxOrder。"
+        },
+        "apicalDominance": { "type": "number", "minimum": 0, "maximum": 1 },
+        "weeping": { "type": "number", "minimum": 0, "maximum": 1 },
+        "directionNoise": { "type": "number", "minimum": 0, "maximum": 1 },
+        "basalShoots": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3,
+          "default": 0,
+          "description": "基部萌蘖/低位置侧芽数量；v1 默认 0"
+        },
+        "firstBranchHeightM": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 20,
+          "description": "第一个一级枝的绝对起始高度；用于低龄树，不随主干长高而移动"
+        },
+        "branchTierGapM": {
+          "type": "number",
+          "exclusiveMinimum": 0.1,
+          "maximum": 8,
+          "description": "主干上相邻一级枝层的平均高度间隔；实际值允许 ±15% 随机扰动"
+        },
+        "crownBaseRatioByAge": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["ageYears", "ratio"],
+            "properties": {
+              "ageYears": { "type": "number", "exclusiveMinimum": 0 },
+              "ratio": { "type": "number", "minimum": 0, "maximum": 0.95 }
+            }
+          },
+          "description": "枝下高占树高的比例随年龄变化；低枝在此高度以下逐步枯死"
+        },
+        "branchAngleByCrownThirdDeg": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["lower", "middle", "upper"],
+          "properties": {
+            "lower": { "type": "number", "minimum": 0, "maximum": 90 },
+            "middle": { "type": "number", "minimum": 0, "maximum": 90 },
+            "upper": { "type": "number", "minimum": 0, "maximum": 90 }
+          },
+          "description": "按冠层下/中/上三分段的一级枝与主干夹角；优先于 branchAngleByOrderDeg"
+        }
+      }
+    },
+    "shoots": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "internodeByOrderM",
+        "dimorphic",
+        "shortShootInternodeM",
+        "leafAssembly",
+        "assemblyLeafCount"
+      ],
+      "properties": {
+        "internodeByOrderM": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": { "type": "number", "exclusiveMinimum": 0, "maximum": 2 },
+          "description": "各枝序的节间长度；索引 0 对应主干。短枝用 shortShootInternodeM 单独给出，不在此数组重复。"
+        },
+        "dimorphic": {
+          "type": "boolean",
+          "description": "是否有长枝/短枝二型（银杏）"
+        },
+        "shortShootInternodeM": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 0.05
+        },
+        "leafAssembly": { "enum": ["single", "fascicle", "spray"] },
+        "assemblyLeafCount": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["min", "max"],
+          "properties": {
+            "min": { "type": "integer", "minimum": 1, "maximum": 100 },
+            "max": { "type": "integer", "minimum": 1, "maximum": 100 }
+          }
+        }
+      }
+    },
+    "leaves": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "arrangement",
+        "phyllotaxisDeg",
+        "bladeLengthM",
+        "bladeWidthM",
+        "petioleM",
+        "densityPerMeter",
+        "colorSpring",
+        "colorSummer",
+        "colorAutumn",
+        "shape"
+      ],
+      "properties": {
+        "type": { "enum": ["broadleaf", "needle", "fan", "scale"] },
+        "arrangement": { "enum": ["alternate", "opposite", "whorled", "fascicled"] },
+        "phyllotaxisDeg": { "type": "number", "exclusiveMinimum": 0, "maximum": 360 },
+        "bladeLengthM": { "$ref": "#/$defs/range" },
+        "bladeWidthM": { "$ref": "#/$defs/range" },
+        "petioleM": { "$ref": "#/$defs/range" },
+        "densityPerMeter": { "type": "number", "exclusiveMinimum": 0, "maximum": 500 },
+        "colorSpring": { "$ref": "#/$defs/hexColor" },
+        "colorSummer": { "$ref": "#/$defs/hexColor" },
+        "colorAutumn": {
+          "oneOf": [
+            { "$ref": "#/$defs/hexColor" },
+            { "type": "null" }
+          ],
+          "description": "null 表示常绿或无明显秋色"
+        },
+        "shape": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "description": "低多边形叶形 ID，如 fan-notched / linear / ovate / triangular / lanceolate"
+        }
+      }
+    },
+    "bark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["color", "roughness", "fissure", "exfoliation"],
+      "properties": {
+        "color": { "$ref": "#/$defs/hexColor" },
+        "roughness": { "type": "number", "minimum": 0, "maximum": 1 },
+        "fissure": { "enum": ["none", "vertical", "horizontal", "exfoliating", "mixed"] },
+        "exfoliation": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "phenology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["leafOutMonth", "leafFallMonth", "evergreen"],
+      "properties": {
+        "leafOutMonth": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "leafFallMonth": {
+          "oneOf": [
+            { "type": "integer", "minimum": 1, "maximum": 12 },
+            { "type": "null" }
+          ]
+        },
+        "evergreen": { "type": "boolean" }
+      }
+    },
+    "reproductive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "breedingSystem",
+        "maturityAgeYears",
+        "flowerType",
+        "fruitType",
+        "flowerColor",
+        "fruitColorImmature",
+        "fruitColor",
+        "flowerSizeM",
+        "fruitSizeM",
+        "floweringMonths",
+        "fruitingMonths",
+        "cropDensity",
+        "placement",
+        "geometry"
+      ],
+      "properties": {
+        "breedingSystem": { "enum": ["dioecious", "monoecious", "hermaphroditic"] },
+        "maturityAgeYears": { "type": "integer", "minimum": 1, "maximum": 300 },
+        "flowerType": { "enum": ["catkin", "cone", "panicle", "spike", "solitary"] },
+        "fruitType": { "enum": ["cone", "berry", "capsule", "samara", "drupe", "seed", "nut"] },
+        "flowerColor": { "$ref": "#/$defs/hexColor" },
+        "fruitColorImmature": { "$ref": "#/$defs/hexColor" },
+        "fruitColor": { "$ref": "#/$defs/hexColor" },
+        "flowerSizeM": { "$ref": "#/$defs/range" },
+        "fruitSizeM": { "$ref": "#/$defs/range" },
+        "floweringMonths": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": { "type": "integer", "minimum": 1, "maximum": 12 }
+        },
+        "fruitingMonths": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": { "type": "integer", "minimum": 1, "maximum": 12 }
+        },
+        "cropDensity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "placement": { "enum": ["short-shoot", "axillary", "terminal", "pendulous", "branch-tip"] },
+        "geometry": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["flower", "fruit"],
+          "properties": {
+            "flower": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+            "fruit": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" }
+          }
+        }
+      }
+    },
+    "allometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["heightDbhExponent", "crownWidthRatio", "leafAreaIndex", "pipeAlpha", "pipeSafety", "taper"],
+      "properties": {
+        "heightDbhExponent": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 2,
+          "description": "H ∝ D^b 的 b；用于 sanity check"
+        },
+        "crownWidthRatio": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 2,
+          "description": "成熟冠幅/树高"
+        },
+        "leafAreaIndex": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 20
+        },
+        "pipeAlpha": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 2,
+          "description": "pipe model 中叶面积折算为截面积的系数；用成熟 DBH 标定"
+        },
+        "pipeSafety": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 2,
+          "description": "pipe model 安全系数，默认 1.1"
+        },
+        "taper": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.8,
+          "description": "主干/枝条纵向收分强度"
+        }
+      }
+    },
+    "growth": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hMaxM", "kH", "pH", "dMaxM", "kD", "pD", "t0Years", "wMaxM", "kW", "pW"],
+      "properties": {
+        "hMaxM": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 120,
+          "description": "目标生境渐近树高，不是物种记录极值；应 ≤ morphology.maxHeightM"
+        },
+        "kH": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "pH": { "type": "number", "exclusiveMinimum": 0.1, "maximum": 5 },
+        "dMaxM": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 10,
+          "description": "目标生境渐近胸径，不是物种记录极值"
+        },
+        "kD": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "pD": { "type": "number", "exclusiveMinimum": 0.1, "maximum": 5 },
+        "t0Years": { "type": "number", "minimum": 0, "maximum": 30 },
+        "wMaxM": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100,
+          "description": "目标生境渐近冠幅；应与 morphology.crownShapeByAge 的成熟 W/H 一致"
+        },
+        "kW": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "pW": { "type": "number", "exclusiveMinimum": 0.1, "maximum": 5 }
+      }
+    },
+    "calibration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceIds", "notes", "calibratedAt", "calibrated"],
+      "properties": {
+        "sourceIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "notes": { "type": "string" },
+        "calibratedAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "calibrated": {
+          "type": "boolean",
+          "description": "false 表示参数仍是初值/待 M0 标定"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min", "max"],
+      "properties": {
+        "min": { "type": "number", "exclusiveMinimum": 0 },
+        "max": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "hexColor": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+  }
+}

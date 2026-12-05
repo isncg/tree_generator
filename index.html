@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tree Generator · Low Poly</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <aside id="hud">
+        <header>
+          <h1>Tree Generator</h1>
+          <p class="sub">species · seed · age → low-poly tree</p>
+        </header>
+        <label>
+          <span>物种</span>
+          <select id="species"></select>
+        </label>
+        <label>
+          <span>种子</span>
+          <div class="row">
+            <input id="seed" type="number" min="0" max="4294967295" step="1" value="20261204" />
+            <button id="random" type="button">随机</button>
+          </div>
+        </label>
+        <label>
+          <span>年龄 <b id="ageLabel"></b></span>
+          <input id="age" type="range" min="1" max="300" step="1" value="80" />
+        </label>
+        <div class="seasons" id="seasons">
+          <button data-season="spring" type="button">春</button>
+          <button data-season="summer" type="button" class="active">夏</button>
+          <button data-season="autumn" type="button">秋</button>
+          <button data-season="winter" type="button">冬</button>
+        </div>
+        <label class="check">
+          <input id="leaves" type="checkbox" checked />
+          <span>显示叶片</span>
+        </label>
+        <pre id="stats"></pre>
+      </aside>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

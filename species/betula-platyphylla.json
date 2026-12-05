@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "1.0",
+  "id": "betula-platyphylla",
+  "version": "0.1.0",
+  "scientificName": "Betula platyphylla Sukaczev",
+  "commonNames": {
+    "zh": "白桦",
+    "en": "Asian White Birch"
+  },
+  "family": "Betulaceae",
+  "habit": "tree",
+  "maxAgeYears": 120,
+  "morphology": {
+    "maxHeightM": 30,
+    "maxDbhM": 0.8,
+    "crownShapeByAge": [
+      {
+        "ageYears": 10,
+        "widthToHeight": 0.5,
+        "shape": "conical"
+      },
+      {
+        "ageYears": 30,
+        "widthToHeight": 0.65,
+        "shape": "ovoid"
+      },
+      {
+        "ageYears": 80,
+        "widthToHeight": 0.75,
+        "shape": "irregular"
+      }
+    ],
+    "buttress": 0.05,
+    "selfPruning": 0.3,
+    "seedlingRadiusM": 0.004
+  },
+  "architecture": {
+    "trunk": "monopodial",
+    "branchPattern": "spiral",
+    "maxOrder": 4,
+    "scaffoldAngleDeg": {
+      "mean": 50,
+      "sd": 10
+    },
+    "branchAngleByOrderDeg": [
+      50,
+      55,
+      60,
+      65
+    ],
+    "apicalDominance": 0.7,
+    "weeping": 0.15,
+    "directionNoise": 0.2
+  },
+  "shoots": {
+    "internodeByOrderM": [
+      0.28,
+      0.12,
+      0.06,
+      0.03
+    ],
+    "dimorphic": false,
+    "shortShootInternodeM": 0.002,
+    "leafAssembly": "single",
+    "assemblyLeafCount": {
+      "min": 1,
+      "max": 1
+    }
+  },
+  "leaves": {
+    "type": "broadleaf",
+    "arrangement": "alternate",
+    "phyllotaxisDeg": 137.5,
+    "bladeLengthM": {
+      "min": 0.03,
+      "max": 0.09
+    },
+    "bladeWidthM": {
+      "min": 0.02,
+      "max": 0.075
+    },
+    "petioleM": {
+      "min": 0.01,
+      "max": 0.025
+    },
+    "densityPerMeter": 14,
+    "colorSpring": "#8FB84E",
+    "colorSummer": "#4E7A3E",
+    "colorAutumn": "#D6B23A",
+    "shape": "triangular"
+  },
+  "bark": {
+    "color": "#D8D2C4",
+    "roughness": 0.4,
+    "fissure": "exfoliating",
+    "exfoliation": 0.6
+  },
+  "phenology": {
+    "leafOutMonth": 4,
+    "leafFallMonth": 10,
+    "evergreen": false
+  },
+  "reproductive": {
+    "breedingSystem": "monoecious",
+    "maturityAgeYears": 12,
+    "flowerType": "catkin",
+    "fruitType": "samara",
+    "flowerColor": "#A8A06A",
+    "fruitColorImmature": "#7A8A4A",
+    "fruitColor": "#B8A06A",
+    "flowerSizeM": {
+      "min": 0.02,
+      "max": 0.05
+    },
+    "fruitSizeM": {
+      "min": 0.0015,
+      "max": 0.002
+    },
+    "floweringMonths": [
+      6,
+      7
+    ],
+    "fruitingMonths": [
+      7,
+      8,
+      9
+    ],
+    "cropDensity": 0.5,
+    "placement": "pendulous",
+    "geometry": {
+      "flower": "birch-catkin",
+      "fruit": "birch-samara"
+    }
+  },
+  "allometry": {
+    "heightDbhExponent": 0.9,
+    "crownWidthRatio": 0.75,
+    "leafAreaIndex": 2.8,
+    "pipeAlpha": 0.3,
+    "pipeSafety": 1.1,
+    "taper": 0.18
+  },
+  "growth": {
+    "hMaxM": 24,
+    "kH": 0.06,
+    "pH": 1.0,
+    "dMaxM": 0.5,
+    "kD": 0.02,
+    "pD": 1.0,
+    "t0Years": 3,
+    "wMaxM": 18,
+    "kW": 0.06,
+    "pW": 1.0
+  },
+  "calibration": {
+    "sourceIds": [
+      "flora-of-china-betula-platyphylla"
+    ],
+    "notes": "v0.1 工程初值；花/果密度与物候待 M0 标定。",
+    "calibratedAt": "2026-12-04",
+    "calibrated": false
+  }
+}

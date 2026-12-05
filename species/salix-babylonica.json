@@ -1,0 +1,162 @@
+{
+  "schemaVersion": "1.0",
+  "id": "salix-babylonica",
+  "version": "0.1.0",
+  "scientificName": "Salix babylonica L.",
+  "commonNames": {
+    "zh": "垂柳",
+    "en": "Weeping Willow"
+  },
+  "family": "Salicaceae",
+  "habit": "tree",
+  "maxAgeYears": 80,
+  "morphology": {
+    "maxHeightM": 18,
+    "maxDbhM": 0.8,
+    "crownShapeByAge": [
+      {
+        "ageYears": 10,
+        "widthToHeight": 0.7,
+        "shape": "weeping"
+      },
+      {
+        "ageYears": 30,
+        "widthToHeight": 0.95,
+        "shape": "weeping"
+      },
+      {
+        "ageYears": 60,
+        "widthToHeight": 1.1,
+        "shape": "weeping"
+      }
+    ],
+    "buttress": 0.05,
+    "selfPruning": 0.3,
+    "seedlingRadiusM": 0.005
+  },
+  "architecture": {
+    "trunk": "monopodial",
+    "branchPattern": "spiral",
+    "maxOrder": 4,
+    "scaffoldAngleDeg": {
+      "mean": 45,
+      "sd": 12
+    },
+    "branchAngleByOrderDeg": [
+      65,
+      75,
+      85,
+      90
+    ],
+    "apicalDominance": 0.5,
+    "weeping": 1.0,
+    "directionNoise": 0.22
+  },
+  "shoots": {
+    "internodeByOrderM": [
+      0.25,
+      0.12,
+      0.06,
+      0.04
+    ],
+    "dimorphic": false,
+    "shortShootInternodeM": 0.002,
+    "leafAssembly": "single",
+    "assemblyLeafCount": {
+      "min": 1,
+      "max": 1
+    }
+  },
+  "leaves": {
+    "type": "broadleaf",
+    "arrangement": "alternate",
+    "phyllotaxisDeg": 137.5,
+    "bladeLengthM": {
+      "min": 0.09,
+      "max": 0.16
+    },
+    "bladeWidthM": {
+      "min": 0.005,
+      "max": 0.015
+    },
+    "petioleM": {
+      "min": 0.003,
+      "max": 0.01
+    },
+    "densityPerMeter": 16,
+    "colorSpring": "#9CBF62",
+    "colorSummer": "#5F8F45",
+    "colorAutumn": "#B8A34A",
+    "shape": "lanceolate"
+  },
+  "bark": {
+    "color": "#4A4742",
+    "roughness": 0.75,
+    "fissure": "vertical",
+    "exfoliation": 0.0
+  },
+  "phenology": {
+    "leafOutMonth": 3,
+    "leafFallMonth": 11,
+    "evergreen": false
+  },
+  "reproductive": {
+    "breedingSystem": "dioecious",
+    "maturityAgeYears": 8,
+    "flowerType": "catkin",
+    "fruitType": "capsule",
+    "flowerColor": "#C9B36A",
+    "fruitColorImmature": "#7A8A4A",
+    "fruitColor": "#8A7A4A",
+    "flowerSizeM": {
+      "min": 0.015,
+      "max": 0.06
+    },
+    "fruitSizeM": {
+      "min": 0.003,
+      "max": 0.004
+    },
+    "floweringMonths": [
+      3,
+      4
+    ],
+    "fruitingMonths": [
+      4,
+      5
+    ],
+    "cropDensity": 0.5,
+    "placement": "axillary",
+    "geometry": {
+      "flower": "willow-catkin",
+      "fruit": "willow-capsule"
+    }
+  },
+  "allometry": {
+    "heightDbhExponent": 0.9,
+    "crownWidthRatio": 1.1,
+    "leafAreaIndex": 3.0,
+    "pipeAlpha": 0.3,
+    "pipeSafety": 1.1,
+    "taper": 0.15
+  },
+  "growth": {
+    "hMaxM": 15,
+    "kH": 0.08,
+    "pH": 1.0,
+    "dMaxM": 0.6,
+    "kD": 0.03,
+    "pD": 1.0,
+    "t0Years": 3,
+    "wMaxM": 17.5,
+    "kW": 0.07,
+    "pW": 1.0
+  },
+  "calibration": {
+    "sourceIds": [
+      "flora-of-china-salix"
+    ],
+    "notes": "v0.1 工程初值；花/果密度与物候待 M0 标定。",
+    "calibratedAt": "2026-12-04",
+    "calibrated": false
+  }
+}
